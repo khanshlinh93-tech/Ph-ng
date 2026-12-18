@@ -1,5 +1,8 @@
 const { Client, Events, GatewayIntentBits, PermissionsBitField, EmbedBuilder, REST, Routes, SlashCommandBuilder, MessageFlags } = require('discord.js');
-const { token, tatsuApiKey } = require('./config');
+let config = {};
+try { config = require('./config'); } catch (e) {}
+const token = process.env.TOKEN || config.token;
+const tatsuApiKey = process.env.TATSU_API_KEY || config.tatsuApiKey;
 
 const client = new Client({
   intents: [
@@ -197,3 +200,10 @@ client.on(Events.InteractionCreate, async (interaction) => {
 });
 
 client.login(token);
+client.login(token);
+
+const http = require('http');
+http.createServer((req, res) => {
+  res.write('Bot is alive!');
+  res.end();
+}).listen(process.env.PORT || 3000);
