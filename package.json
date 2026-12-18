@@ -1,0 +1,23 @@
+{
+  "name": "ph-ng",
+  "version": "1.0.0",
+  "description": "Phương iu",
+  "homepage": "https://github.com/khanshlinh93-tech/Ph-ng#readme",
+  "bugs": {
+    "url": "https://github.com/khanshlinh93-tech/Ph-ng/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khanshlinh93-tech/Ph-ng.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}
