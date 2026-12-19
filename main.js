@@ -17,10 +17,16 @@ client.once(Events.ClientReady, async (readyClient) => {
   console.log(`Ready! Logged in as ${readyClient.user.tag}`);
 
   const commands = [
-    new SlashCommandBuilder()
-      .setName('xemtien')
-      .setDescription('Xem số tiền bạn đã sử dụng')
-      .toJSON()
+       new SlashCommandBuilder()
+            .setName('xemtien')
+            .setDescription('Xem số tiền bạn đã sử dụng')
+            .addUserOption(option =>
+                option
+                    .setName('user')
+                    .setDescription('Chọn thành viên cần xem tiền (Chỉ Admin)')
+                    .setRequired(false)
+            )
+            .toJSON()
   ];
 
   const rest = new REST({ version: '10' }).setToken(token);
@@ -154,7 +160,13 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
   if (interaction.commandName === 'xemtien') {
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+const targetUser = interaction.options.getUser('user') || interaction.user;
 
+if (targetUser.id !== interaction.user.id) {
+    if (!interaction.member.permissions.has(PermissionsBitField.Flags.ManageGuild)) {
+        return interaction.editReply('❌ Chỉ Admin mới có quyền xem tiền của người khác!');
+    }
+}
     try {
       const apiUrl = [
         'https:/',
@@ -163,7 +175,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         'guilds',
         interaction.guild.id,
         'members',
-        interaction.user.id,
+        targetUser.id,
         'points'
       ].join('/');
 
@@ -184,9 +196,9 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 name: interaction.guild.name,
                 iconURL: interaction.guild.iconURL({ dynamic: true })
             })
-            .setThumbnail(interaction.user.displayAvatarURL())
+            .setThumbnail(targetUser.displayAvatarURL())
             .setDescription([
-                `<a:tim:1554524536769347671> **Thành viên:** ${interaction.user}`,
+                `<a:tim:1554524536769347671> **Thành viên:** ${targetUser.tag}`,
                 `<a:arr_buom:1514525740958224444> Tổng tiền đã chi tiêu: ${points.toLocaleString()}`
             ].join('\n'))
             .setFooter({ text: 'cảm ơn bạn đã ủng hộ server!' })
@@ -199,7 +211,6 @@ client.on(Events.InteractionCreate, async (interaction) => {
   }
 });
 
-client.login(token);
 client.login(token);
 
 const http = require('http');
