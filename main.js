@@ -266,7 +266,12 @@ const response = await fetch(apiUrl, {
                 .setLabel('YouTube Premium')
                 .setDescription('Xem bảng giá yiutub')
                 .setValue('gia_youtube')
-                .setEmoji('<:emoji_118:1584203589042184253>')
+                .setEmoji('<:emoji_118:1584203589042184253>'),
+                  new StringSelectMenuOptionBuilder()
+                .setLabel('Sản Phẩm Khác')
+                .setDescription('Xem bảng giá các mặt hàng khác')
+                .setValue('gia_khac')
+                .setEmoji('<:emoji_110:1582770446275710996>')
             );
 
         const hangMenu = new ActionRowBuilder().addComponents(menuSanPham);
@@ -459,7 +464,24 @@ client.on('interactionCreate', async (interaction) => {
                     '> 1 năm: 360.000đ\n' +
                     '> vĩnh viễn: 555.000đ\n\n' +
                     '<a:arr_cham_than:1514827502831403058> **Yêu cầu: Phải là mail chưa tham gia nhóm gia đình nào, trừ gia đình của sốp**'
+);} else if (luaChon === 'gia_khac') {
+                priceEmbed.setDescription(
+                    '# <:arr_tuc:1527353957679239288> bảng giá thập cẩm\n\n' +
+                    '**Locket Gold**\n' +
+                    '> locket gold 1 năm bảo hành full: 25.000đ\n' +
+                    '> locket gold vĩnh viễn bảo hành 1 năm: 40.000đ\n\n' +
+                    '**Spotify Premium** (nâng chính chủ)\n' +
+                    '> 1 tháng: 45.000đ\n' +
+                    '> 3 tháng: 80.000đ\n' +
+                    '> 6 tháng: 150.000đ\n' +
+                    '> 12 tháng: 290.000đ\n' +
+                    '> vĩnh viễn: 450.000đ\n\n' +
+                    '**Chat Gipiti Plus**\n' +
+                    '> 1 tháng: 150.000đ\n' +
+                    '> 2 tháng: 300.000đ\n' +
+                    '> dùng chung (tkhoan share): 90.000đ'
                 );
+            
             } else {
                 priceEmbed.setDescription(`Chưa có giá cho mục: **${luaChon}**`);
             }
