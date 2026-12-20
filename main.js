@@ -238,15 +238,35 @@ const response = await fetch(apiUrl, {
                     .setValue('gia_nitro')
                     .setEmoji('<:emoji_95:1582769483653849088>'),
                 new StringSelectMenuOptionBuilder()
+                .setLabel('Nitro Boost (gia hạn')
+                .setDescription('Nitro gia hạn không cần nuôi mail')
+                .setValue('gia_nitro_khong_nuoi')
+                .setEmoji('<:emoji_117:1584203503348228147>'),
+                new StringSelectMenuOptionBuilder()
                     .setLabel('Server Boost')
                     .setDescription('Xem bảng giá gói Boost Server')
                     .setValue('gia_boost')
                     .setEmoji('<:emoji_98:1582769704035033269>'),
                 new StringSelectMenuOptionBuilder()
-                    .setLabel('Trang trí hồ sơ (Decorations)')
+                    .setLabel('Decor Login')
                     .setDescription('Xem bảng giá trang trí hồ sơ')
                     .setValue('gia_deco')
-                    .setEmoji('<:emoji_99:1582769766681018490>')
+                    .setEmoji('<:emoji_99:1582769766681018490>'),          
+                new StringSelectMenuOptionBuilder()
+                    .setLabel('Decor Gift')
+                    .setDescription('Xem bảng giá trang trí hồ sơ')
+                    .setValue('gia_decogift')
+                    .setEmoji('<:emoji_110:1582770446275710996>'),
+                new StringSelectMenuOptionBuilder()
+                    .setLabel('Netflix Premium')
+                    .setDescription('Xem bảng netflix ')
+                    .setValue('gia_netflix')
+                    .setEmoji('<:emoji_109:1582770375769587824>'),
+                new StringSelectMenuOptionBuilder()
+                .setLabel('YouTube Premium')
+                .setDescription('Xem bảng giá yiutub')
+                .setValue('gia_youtube')
+                .setEmoji('<:emoji_118:1584203589042184253>')
             );
 
         const hangMenu = new ActionRowBuilder().addComponents(menuSanPham);
@@ -370,6 +390,17 @@ client.on('interactionCreate', async (interaction) => {
                     '<:emoji_105:1582770168143282288>  **Link promo 3 tháng:** 20k\n' +
                     '<:emoji_105:1582770168143282288>  **Gỡ thanh toán đỏ :** 25k'
                 );
+              } else if (luaChon === 'gia_nitro_khong_nuoi') {
+            priceEmbed
+                .setDescription(
+                    '## <a:emoji_122:1583002129507811338> Nitro Boost không cần nuôi mail\n\n' +
+                    '**Không phải nuôi mail, cần số điện thoại, có thể hủy bất cứ lúc nào**\n' +
+                    '> 6 tháng: 355.000đ\n' +
+                    '> 8 tháng: 455.000đ\n' +
+                    '> 10 tháng: 550.000đ\n' +
+                    '> 12 tháng: 650.000đ'
+                );
+    
         } else if (luaChon === 'gia_boost') {
             priceEmbed
                 .setDescription(
@@ -388,9 +419,60 @@ client.on('interactionCreate', async (interaction) => {
                 );
         } else if (luaChon === 'gia_deco') {
             priceEmbed
-                .setTitle('Bảng Giá Trang Trí Hồ Sơ (Decorations)')
-                .setDescription('Đang cập nhật giá...');
+                .setDescription(
+                    '## <a:emoji_112:1584180633218056242> Decor Login có Nitro\n\n' +
+                    '66.000đ  <a:muiten:1584203138011889734> 22.000đ\n' +
+                    '79.000đ  <a:muiten:1584203138011889734> 34.000đ\n' +
+                    '92.000đ  <a:muiten:1584203138011889734> 50.000đ\n' +
+                    '105.000đ  <a:muiten:1584203138011889734> 63.000đ\n\n' +
+
+                    '## <a:emoji_112:1584180552288833638> Decor Login không Nitro\n\n' +
+                    '79.000đ  <a:muiten:1584203138011889734> 34.000đ\n' +
+                    '105.000đ  <a:muiten:1584203138011889734> 63.000đ\n' +
+                    '131.000đ  <a:muiten:1584203138011889734> 85.000đ\n' +
+                    '141.000đ  <a:muiten:1584203138011889734> 95.000đ\n' +
+                    '146.000đ  <a:muiten:1584203138011889734> 103.000đ\n' +
+                    '189.000đ  <a:muiten:1584203138011889734> 130.000đ'
+                );
+        } else if (LuaChon === 'gia_decogift') 
+
+                    '## <a:emoji_123:1584180197307982005> Decor Gift\n\n' +
+                    '66.000đ  <a:muiten:1584203138011889734>  36.000đ\n' +
+                    '79.000đ  <a:muiten:1584203138011889734>  43.000đ\n' +
+                    '92.000đ  <a:muiten:1584203138011889734>  52.000đ\n' +
+                    '105.000đ  <a:muiten:1584203138011889734>  61.000đ\n' +
+                    '118.000đ  <a:muiten:1584203138011889734>  72.000đ\n' +
+                    '131.000đ  <a:muiten:1584203138011889734>  82.000đ\n' +
+                    '141.000đ  <a:muiten:1584203138011889734>  86.000đ\n' +
+                    '146.000đ  <a:muiten:1584203138011889734>  93.000đ\n' +
+                    '205.000đ  <a:muiten:1584203138011889734>  115.000đ\n' +
+                    '220.000đ  <a:muiten:1584203138011889734>  140.000đ\n' +
+                    '300.000đ  <a:muiten:1584203138011889734>  200.000đ\n' +
+                    '415.000đ  <a:muiten:1584203138011889734>  282.000đ'
+       else if (luaChon === 'gia_netflix') {
+            priceEmbed
+                .setDescription(
+                    '## <:emoji_119:1584204275532439643> Bảng Giá Netflix\n\n' +
+                    'Profile riêng:\n' +
+                    '> 1 tháng: 55.000đ\n' +
+                    '> 3 tháng: 165.000đ\n\n' +
+                    'Acc cấp riêng ( gồm 5 profile)\n' +
+                    '> 200.000đ / 1 tài khoản'
+                );
+            }else if (luaChon === 'gia_youtube') {
+            priceEmbed
+                .setDescription(
+                    '## <:emoji_120:1584204357404987412> YouTube Premium\n\n' +
+                    '**là dạng family, có thể gia hạn**\n' +
+                    '> 1 tháng: 20.000đ\n' +
+                    '> 3 tháng: 60.000đ\n' +
+                    '> 6 tháng: 200.000đ\n' +
+                    '> 1 năm: 360.000đ\n' +
+                    '> vĩnh viễn: 555.000đ\n\n'+
+                    '<a:arr_cham_than:1514827502831403058> **Yêu cầu: Phải là mail chưa tham gia nhóm gia đình nào, trừ nhóm gia đình của sốp**'
+                );
         }
+                
 
         await interaction.reply({
             embeds: [priceEmbed],
