@@ -442,7 +442,7 @@ client.on('interactionCreate', async (interaction) => {
                 );
             } else if (luaChon === 'gia_netflix') {
                 priceEmbed.setDescription(
-                    '## <a:emoji_119:1584204275532439643> Bảng Giá Netflix\n\n' +
+                    '## <a:arr_emoji_112:1527476159829250098>> Bảng Giá Netflix\n\n' +
                     'Profile riêng:\n' +
                     '> 1 tháng: 55.000đ\n' +
                     '> 3 tháng: 165.000đ\n\n' +
