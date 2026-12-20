@@ -215,7 +215,7 @@ if (targetUser.id !== interaction.user.id) {
             await interaction.editReply({ embeds: [embed] });
         } catch (error) {
             console.error('Lỗi /xemtien:', error);
-            await interaction.editReply('❌ Không thể lấy dữ liệu lúc này.');
+               await interaction.editReply(`❌ Lỗi chi tiết: ${error.message}`);
         }
           }
 });
