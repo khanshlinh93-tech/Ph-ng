@@ -138,7 +138,7 @@ const response = await fetch(apiUrl, {
             const tongTienMoi = data.points || 0;
 
                  const congTienEmbed = new EmbedBuilder()
-                .setColor(0xB8D8F8)
+                .setColor(0x2ECC71)
                 .setTitle('<a:arr_tho:1505588267175907479> ‗ Cộng tiền thành công!')
                 .setDescription(
                     `### **+${soTienCong.toLocaleString('vi-VN')} vnd** ´ˎ-\n\n` +
@@ -203,7 +203,7 @@ const response = await fetch(apiUrl, {
                 .setDescription(
                     `### **-${soTienTru.toLocaleString('vi-VN')} vnd ´ˎ-**\n` +
                     `Khách hàng: **${targetUser}**\n` +
-                    `── Tổng tiền chi: **${tongTienMoi.toLocaleString('vi-VN')} vnd**`
+                    `── Tổng tiền chi: **${tongTienMoi.toLocaleString('vi-VN')}đ**`
                 )
                 .setThumbnail(targetUser.displayAvatarURL({ dynamic: true }))
                 .setFooter({ text: message.guild.name })
