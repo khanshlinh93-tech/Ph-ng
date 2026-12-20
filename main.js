@@ -345,7 +345,24 @@ if (targetUser.id !== interaction.user.id) {
         }
           }
 });
+  if (luaChon === 'gia_nitro') {
+            priceEmbed
+                .setDescription(
+                    '### <<a:emoji_121:1583002106518835231>>  Nitro Boost\n' +
+                    '>>> Nitro 1 tháng: 90k\n' +
+                    'Nitro 2 tháng: 92k\n' +
+                    'Nitro 1 năm: 818k\n\n' +
+                    'dành cho tài khoản đã từng dùng qua nitro\n\n' +
 
+                    '### <<a:emoji_120:1583002085006512249>> Nitro Boost Trial\n' +
+                    '>>> Nitro Trial 3 tháng: 50k\n' +
+                    'Nitro Trial 4 tháng: 70k\n\n' +
+                    'dành cho acc chưa dùng nitro bao giờ và tạo trên 1 tháng\n\n' +
+
+                    ' <<:emoji_105:1582770168143282288>>  **Link promo 3 tháng:** 20k\n' +
+                    ' <<:emoji_105:1582770168143282288>>  **Gỡ thanh toán đỏ :** 25k'
+                );
+        }
 client.login(token);
 
 const http = require('http');
