@@ -372,8 +372,20 @@ client.on('interactionCreate', async (interaction) => {
                 );
         } else if (luaChon === 'gia_boost') {
             priceEmbed
-                .setTitle('Bảng Giá Server Boost')
-                .setDescription('Đang cập nhật giá...');
+                .setDescription(
+                    '### <<a:emoji_115:1582900734192656394>> x1 Boost Server\n' +
+                    '> 1 tháng: 8.5k\n' +
+                    '> 3 tháng: 15k\n\n' +
+
+                    '### <<a:emoji_115:1582900734192656394>> x7 Boost Server\n' +
+                    '> 1 tháng: 60k\n' +
+                    '> 3 tháng: 105k\n\n' +
+
+                    '### <<a:emoji_115:1582900734192656394>> x14 Boost Server\n' +
+                    '> 1 tháng: 100k\n' +
+                    '> 3 tháng: 170k\n' +
+                    '> 4 tháng: 250k'
+                );
         } else if (luaChon === 'gia_deco') {
             priceEmbed
                 .setTitle('Bảng Giá Trang Trí Hồ Sơ (Decorations)')
