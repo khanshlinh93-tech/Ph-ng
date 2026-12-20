@@ -215,7 +215,7 @@ if (targetUser.id !== interaction.user.id) {
             .setThumbnail(targetUser.displayAvatarURL())
             .setDescription([
                 `<a:tim:1554524536769347671> **Thành viên:** ${targetUser.tag}`,
-                `<a:arr_buom:1514525740958224444> Tổng tiền đã chi tiêu: **${points.toLocaleString('vi-VN')}đ**`
+                 `<a:arr_buom:1514525740958224444> Tổng tiền đã chi tiêu: **${points.toLocaleString('vi-VN')}đ**`
             ])
             .setFooter({ text: 'cảm ơn bạn đã ủng hộ server!' })
             .setTimestamp();
