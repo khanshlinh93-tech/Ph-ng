@@ -358,6 +358,7 @@ client.on('interactionCreate', async (interaction) => {
                     '### <a:emoji_121:1583002106518835231>  Nitro Boost\n' +
                     '> Nitro 1 tháng: 90k\n' +
                     '> Nitro 2 tháng: 92k\n' +
+                    '> Nitro 2 tháng gia hạn: 92k\n' +
                     '> Nitro 1 năm: 818k\n\n' +
                     'dành cho tài khoản đã từng dùng qua nitro\n\n' +
 
