@@ -124,7 +124,7 @@ const response = await fetch(apiUrl, {
                 .setDescription(
                     `### **+${soTienCong.toLocaleString('vi-VN')} vnd** ´ˎ-\n\n` +
                     `Khách hàng: **${targetUser}**\n` +
-                    `﹏ Số tiền đã chi: **${tongTienMoi.toLocaleString('vi-VN')} vnd**`
+                    `﹏ Số tiền đã chi: **${tongTienMoi.toLocaleString('vi-VN')}đ**`
                 )
                 .setThumbnail(targetUser.displayAvatarURL({ dynamic: true }))
                 .setFooter({ text: message.guild.name })
@@ -207,7 +207,7 @@ if (targetUser.id !== interaction.user.id) {
                 .setThumbnail(targetUser.displayAvatarURL())
                 .setDescription([
                     `<a:tim:1554524536769347671> **Thành viên:** ${targetUser.tag}`,
-                    `<a:arr_buom:1514525740958224444> Tổng tiền đã chi tiêu: **${points.toLocaleString('vi-VN')} vnd**`
+                    `<a:arr_buom:1514525740958224444> Tổng tiền đã chi tiêu: **${points.toLocaleString('vi-VN')}đ**`
                 ].join('\n'))
                 .setFooter({ text: 'cảm ơn bạn đã ủng hộ server!' })
                 .setTimestamp();
