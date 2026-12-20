@@ -345,24 +345,46 @@ if (targetUser.id !== interaction.user.id) {
         }
           }
 });
-  if (luaChon === 'gia_nitro') {
+client.on('interactionCreate', async (interaction) => {
+    if (!interaction.isStringSelectMenu()) return;
+
+    if (interaction.customId === 'menu_bang_gia_kiwii') {
+        const luaChon = interaction.values[0];
+        const priceEmbed = new EmbedBuilder().setColor(0xB8D8F8);
+
+        if (luaChon === 'gia_nitro') {
             priceEmbed
                 .setDescription(
-                    '### <<a:emoji_121:1583002106518835231>>  Nitro Boost\n' +
+                    '### <a:emoji_121:1583002106518835231>  Nitro Boost\n' +
                     '>>> Nitro 1 tháng: 90k\n' +
                     'Nitro 2 tháng: 92k\n' +
                     'Nitro 1 năm: 818k\n\n' +
                     'dành cho tài khoản đã từng dùng qua nitro\n\n' +
 
-                    '### <<a:emoji_120:1583002085006512249>> Nitro Boost Trial\n' +
+                    '### <a:emoji_120:1583002085006512249> Nitro Boost Trial\n' +
                     '>>> Nitro Trial 3 tháng: 50k\n' +
                     'Nitro Trial 4 tháng: 70k\n\n' +
                     'dành cho acc chưa dùng nitro bao giờ và tạo trên 1 tháng\n\n' +
 
-                    ' <<:emoji_105:1582770168143282288>>  **Link promo 3 tháng:** 20k\n' +
-                    ' <<:emoji_105:1582770168143282288>>  **Gỡ thanh toán đỏ :** 25k'
+                    '<:emoji_105:1582770168143282288>  **Link promo 3 tháng:** 20k\n' +
+                    '<:emoji_105:1582770168143282288>  **Gỡ thanh toán đỏ :** 25k'
                 );
+        } else if (luaChon === 'gia_boost') {
+            priceEmbed
+                .setTitle('Bảng Giá Server Boost')
+                .setDescription('Đang cập nhật giá...');
+        } else if (luaChon === 'gia_deco') {
+            priceEmbed
+                .setTitle('Bảng Giá Trang Trí Hồ Sơ (Decorations)')
+                .setDescription('Đang cập nhật giá...');
         }
+
+        await interaction.reply({
+            embeds: [priceEmbed],
+            flags: MessageFlags.Ephemeral
+        });
+    }
+});
 client.login(token);
 
 const http = require('http');
