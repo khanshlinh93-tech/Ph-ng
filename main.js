@@ -234,17 +234,17 @@ const response = await fetch(apiUrl, {
             .addOptions(
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Nitro Boost')
-                    .setDescription('Xem bảng giá gói Nitro')
+                    .setDescription('Xem bảng giá Nitro')
                     .setValue('gia_nitro')
                     .setEmoji('<:emoji_95:1582769483653849088>'),
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Server Boost')
-                    .setDescription('Xem bảng giá nâng cấp Server')
+                    .setDescription('Xem bảng giá gói Boost Server')
                     .setValue('gia_boost')
                     .setEmoji('<:emoji_98:1582769704035033269>'),
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Trang trí hồ sơ (Decorations)')
-                    .setDescription('Xem bảng giá Avatar / Hiệu ứng')
+                    .setDescription('Xem bảng giá trang trí hồ sơ')
                     .setValue('gia_deco')
                     .setEmoji('<:emoji_99:1582769766681018490>')
             );
