@@ -369,30 +369,26 @@ client.on('interactionCreate', async (interaction) => {
     if (!interaction.isStringSelectMenu()) return;
 
     if (interaction.customId === 'menu_bang_gia_kiwii') {
-        const luaChon = interaction.values[0];
-        const priceEmbed = new EmbedBuilder().setColor(0xB8D8F8);
+        try {
+            const luaChon = interaction.values[0];
+            const priceEmbed = new EmbedBuilder().setColor(0xB8D8F8);
 
-        if (luaChon === 'gia_nitro') {
-            priceEmbed
-                .setDescription(
+            if (luaChon === 'gia_nitro') {
+                priceEmbed.setDescription(
                     '### <a:emoji_121:1583002106518835231>  Nitro Boost\n' +
                     '> Nitro 1 tháng: 90k\n' +
                     '> Nitro 2 tháng: 92k\n' +
-                    '> Nitro 2 tháng gia hạn: 92k\n' +
                     '> Nitro 1 năm: 818k\n\n' +
                     'dành cho tài khoản đã từng dùng qua nitro\n\n' +
-
                     '### <a:emoji_120:1583002085006512249> Nitro Boost Trial\n' +
                     '> Nitro Trial 3 tháng: 50k\n' +
                     '> Nitro Trial 4 tháng: 70k\n\n' +
                     'dành cho acc chưa dùng nitro bao giờ và tạo trên 1 tháng\n\n' +
-
                     '<:emoji_105:1582770168143282288>  **Link promo 3 tháng:** 20k\n' +
                     '<:emoji_105:1582770168143282288>  **Gỡ thanh toán đỏ :** 25k'
                 );
-              } else if (luaChon === 'gia_nitro_khong_nuoi') {
-            priceEmbed
-                .setDescription(
+            } else if (luaChon === 'gia_nitro_khong_nuoi') {
+                priceEmbed.setDescription(
                     '## <a:emoji_122:1583002129507811338> Nitro Boost không cần nuôi mail\n\n' +
                     '**Không phải nuôi mail, cần số điện thoại, có thể hủy bất cứ lúc nào**\n' +
                     '> 6 tháng: 355.000đ\n' +
@@ -400,33 +396,27 @@ client.on('interactionCreate', async (interaction) => {
                     '> 10 tháng: 550.000đ\n' +
                     '> 12 tháng: 650.000đ'
                 );
-    
-        } else if (luaChon === 'gia_boost') {
-            priceEmbed
-                .setDescription(
+            } else if (luaChon === 'gia_boost') {
+                priceEmbed.setDescription(
                     '### <a:emoji_115:1582900734192656394> x1 Boost Server\n' +
                     '> 1 tháng: 8.5k\n' +
                     '> 3 tháng: 15k\n\n' +
-
                     '### <a:emoji_115:1582900734192656394> x7 Boost Server\n' +
                     '> 1 tháng: 60k\n' +
                     '> 3 tháng: 105k\n\n' +
-
                     '### <a:emoji_115:1582900734192656394> x14 Boost Server\n' +
                     '> 1 tháng: 100k\n' +
                     '> 3 tháng: 170k\n' +
                     '> 4 tháng: 250k'
                 );
-        } else if (luaChon === 'gia_deco') {
-            priceEmbed
-                .setDescription(
-                    '## <a:emoji_112:1584180633218056242> Decor Login có Nitro\n\n' +
+            } else if (luaChon === 'gia_deco') {
+                priceEmbed.setDescription(
+                    '## <:emoji_99:1582769766681018490> Decor Login có Nitro\n\n' +
                     '66.000đ  <a:muiten:1584203138011889734> 22.000đ\n' +
                     '79.000đ  <a:muiten:1584203138011889734> 34.000đ\n' +
                     '92.000đ  <a:muiten:1584203138011889734> 50.000đ\n' +
                     '105.000đ  <a:muiten:1584203138011889734> 63.000đ\n\n' +
-
-                    '## <a:emoji_112:1584180552288833638> Decor Login không Nitro\n\n' +
+                    '## <:emoji_99:1582769766681018490> Decor Login không Nitro\n\n' +
                     '79.000đ  <a:muiten:1584203138011889734> 34.000đ\n' +
                     '105.000đ  <a:muiten:1584203138011889734> 63.000đ\n' +
                     '131.000đ  <a:muiten:1584203138011889734> 85.000đ\n' +
@@ -434,9 +424,9 @@ client.on('interactionCreate', async (interaction) => {
                     '146.000đ  <a:muiten:1584203138011889734> 103.000đ\n' +
                     '189.000đ  <a:muiten:1584203138011889734> 130.000đ'
                 );
-         } else if (luaChon === 'gia_decogift') {
-
-                    '## <a:emoji_123:1584180197307982005> Decor Gift\n\n' +
+            } else if (luaChon === 'gia_decogift') {
+                priceEmbed.setDescription(
+                    '## <:emoji_110:1582770446275710996> Decor Gift\n\n' +
                     '66.000đ  <a:muiten:1584203138011889734>  36.000đ\n' +
                     '79.000đ  <a:muiten:1584203138011889734>  43.000đ\n' +
                     '92.000đ  <a:muiten:1584203138011889734>  52.000đ\n' +
@@ -449,9 +439,9 @@ client.on('interactionCreate', async (interaction) => {
                     '220.000đ  <a:muiten:1584203138011889734>  140.000đ\n' +
                     '300.000đ  <a:muiten:1584203138011889734>  200.000đ\n' +
                     '415.000đ  <a:muiten:1584203138011889734>  282.000đ'
-         } else if (luaChon === 'gia_netflix') {
-            priceEmbed
-                .setDescription(
+                );
+            } else if (luaChon === 'gia_netflix') {
+                priceEmbed.setDescription(
                     '## <a:emoji_119:1584204275532439643> Bảng Giá Netflix\n\n' +
                     'Profile riêng:\n' +
                     '> 1 tháng: 55.000đ\n' +
@@ -459,26 +449,33 @@ client.on('interactionCreate', async (interaction) => {
                     'Acc cấp riêng ( gồm 5 profile)\n' +
                     '> 200.000đ / 1 tài khoản'
                 );
-            }else if (luaChon === 'gia_youtube') {
-            priceEmbed
-                .setDescription(
+            } else if (luaChon === 'gia_youtube') {
+                priceEmbed.setDescription(
                     '## <a:emoji_120:1584204357404987412> YouTube Premium\n\n' +
                     '**là dạng family, có thể gia hạn**\n' +
                     '> 1 tháng: 20.000đ\n' +
                     '> 3 tháng: 60.000đ\n' +
                     '> 6 tháng: 200.000đ\n' +
                     '> 1 năm: 360.000đ\n' +
-                    '<a:arr_cham_than:1514827502831403058> **Yêu cầu: Phải là mail chưa tham gia nhóm gia đình nào, trừ nhóm gia đình của sốp**'
+                    '> vĩnh viễn: 555.000đ\n\n' +
+                    '<a:arr_cham_than:1514827502831403058> **Yêu cầu: Phải là mail chưa tham gia nhóm gia đình nào, trừ gia đình của sốp**'
                 );
-        }
-                
+            } else {
+                priceEmbed.setDescription(`Chưa có giá cho mục: **${luaChon}**`);
+            }
 
-        await interaction.reply({
-            embeds: [priceEmbed],
-            flags: MessageFlags.Ephemeral
-        });
+            await interaction.reply({
+                embeds: [priceEmbed],
+                ephemeral: true
+            });
+        } catch (error) {
+            console.error(error);
+        }
     }
 });
+                
+
+      
 client.login(token);
 
 const http = require('http');
