@@ -468,7 +468,6 @@ client.on('interactionCreate', async (interaction) => {
                     '> 3 tháng: 60.000đ\n' +
                     '> 6 tháng: 200.000đ\n' +
                     '> 1 năm: 360.000đ\n' +
-                    '> vĩnh viễn: 555.000đ\n\n'+
                     '<a:arr_cham_than:1514827502831403058> **Yêu cầu: Phải là mail chưa tham gia nhóm gia đình nào, trừ nhóm gia đình của sốp**'
                 );
         }
