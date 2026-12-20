@@ -201,9 +201,9 @@ const response = await fetch(apiUrl, {
                 .setColor(0xFF6B6B)
                 .setTitle('<a:arr_tho:1505588267175907479> Trừ tiền thành công')
                 .setDescription(
-                    `### **-${soTienTru.toLocaleString('vi-VN')} vnd**\n` +
+                    `### **-${soTienTru.toLocaleString('vi-VN')} vnd ´ˎ-**\n` +
                     `Khách hàng: **${targetUser}**\n` +
-                    `── Tổng tiền chi: **${tongTienMoi.toLocaleString('vi-VN')} vnd´ˎ-**`
+                    `── Tổng tiền chi: **${tongTienMoi.toLocaleString('vi-VN')} vnd**`
                 )
                 .setThumbnail(targetUser.displayAvatarURL({ dynamic: true }))
                 .setFooter({ text: message.guild.name })
