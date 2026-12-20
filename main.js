@@ -1,4 +1,4 @@
-const { Client, Events, GatewayIntentBits, PermissionsBitField, EmbedBuilder, REST, Routes, SlashCommandBuilder, MessageFlags, AttachmentBuilder } = require('discord.js');
+const { Client, Events, GatewayIntentBits, PermissionsBitField, EmbedBuilder, REST, Routes, SlashCommandBuilder, MessageFlags, AttachmentBuilder, ActionRowBuilder, StringSelectMenuBuilder, StringSelectMenuOptionBuilder, ContainerBuilder, TextDisplayBuilder, MediaGalleryBuilder, MediaGalleryItemBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } = require('discord.js');
 let config = {};
 try { config = require('./config'); } catch (e) {}
 const token = process.env.TOKEN || config.token;
@@ -26,8 +26,26 @@ client.once(Events.ClientReady, async (readyClient) => {
                     .setDescription('Chọn thành viên cần xem tiền (Chỉ Admin)')
                     .setRequired(false)
             )
-            .toJSON()
-  ];
+            .toJSON(),  new SlashCommandBuilder()
+        .setName('trutien')
+        .setDescription('Trừ tiền của thành viên (Chỉ Admin)')
+        .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
+        .addUserOption(option =>
+            option.setName('nguoidung')
+                .setDescription('Chọn người cần trừ tiền')
+                .setRequired(true))
+        .addIntegerOption(option =>
+            option.setName('sotien')
+                .setDescription('Nhập số tiền muốn trừ')
+                .setMinValue(1)
+                .setRequired(true))
+        .addStringOption(option =>
+            option.setName('lydo')
+                .setDescription('Lý do trừ tiền (không bắt buộc)')
+                .setRequired(false))
+        .toJSON()
+];
+  
 
   const rest = new REST({ version: '10' }).setToken(token);
 try {
@@ -55,11 +73,12 @@ client.on('messageCreate', async (message) => {
     const isEmbed = message.content.toLowerCase().startsWith('!embed');
     const isDm = message.content.toLowerCase().startsWith('!dm');
     const isCongTien = message.content.toLowerCase().startsWith('!congtien');
-     if (!isEmbed && !isDm && !isCongTien) return;
+    const isTruTien = message.content.toLowerCase().startsWith('!trutien');
+    if (!isEmbed && !isDm && !isCongTien && !isTruTien) return;
 
-    // Kiểm tra quyền quản lý server
- if (!message.member.permissions.has(PermissionsBitField.Flags.ManageGuild)) {
-        return message.reply('Bạn không có quyền dùng lệnh này.');
+    // Dòng 79: Kiểm tra quyền Admin (hoặc giữ nguyên ManageGuild như cũ của bạn)
+    if (!message.member.permissions.has(PermissionsBitField.Flags.Administrator)) {
+        return message.reply('❌ Chỉ Admin mới có quyền dùng lệnh này.');
     }
 
         const targetUser = message.mentions.users.first() || message.author;
@@ -131,6 +150,66 @@ const response = await fetch(apiUrl, {
                 .setTimestamp();
 
             return message.channel.send({ embeds: [congTienEmbed] });
+        } catch (error) {
+            console.error('Lỗi Tatsu API:', error);
+            return message.reply(`❌ Lỗi khi gọi Tatsu API: ${error.message}`);
+        }
+    }
+      if (isTruTien) {
+        const args = message.content.trim().split(/ +/);
+        const targetUser = message.mentions.users.first();
+        const amount = parseInt(args[2]);
+
+        if (!targetUser || isNaN(amount)) {
+            return message.reply('⚠️ Cú pháp sai! Hãy gõ: `!trutien @user <số_tiền>`');
+        }
+
+        try {
+            const apiUrl = [
+                'https:/',
+                'api.tatsu.gg',
+                'v1',
+                'guilds',
+                message.guild.id,
+                'members',
+                targetUser.id,
+                'points'
+            ].join('/');
+
+            const response = await fetch(apiUrl, {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': tatsuApiKey,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    action: 1,
+                    amount: Math.abs(amount)
+                })
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                throw new Error(errData.message || `Lỗi HTTP ${response.status}`);
+            }
+
+            const data = await response.json();
+            const soTienTru = Math.abs(amount);
+            const tongTienMoi = data.points || 0;
+
+            const truTienEmbed = new EmbedBuilder()
+                .setColor(0xFF6B6B)
+                .setTitle('<a:arr_tho:1505588267175907479> Trừ tiền thành công')
+                .setDescription(
+                    `### **-${soTienTru.toLocaleString('vi-VN')} vnd**\n` +
+                    `Khách hàng: **${targetUser}**\n` +
+                    `Số tiền đã chi: **${tongTienMoi.toLocaleString('vi-VN')} vnd**`
+                )
+                .setThumbnail(targetUser.displayAvatarURL({ dynamic: true }))
+                .setFooter({ text: message.guild.name })
+                .setTimestamp();
+
+            return message.channel.send({ embeds: [truTienEmbed] });
         } catch (error) {
             console.error('Lỗi Tatsu API:', error);
             return message.reply(`❌ Lỗi khi gọi Tatsu API: ${error.message}`);
