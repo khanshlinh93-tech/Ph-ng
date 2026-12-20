@@ -1,4 +1,5 @@
-const { Client, Events, GatewayIntentBits, PermissionsBitField, EmbedBuilder, REST, Routes, SlashCommandBuilder, MessageFlags } = require('discord.js');
+const { Client, Events, GatewayIntentBits, PermissionsBitField, EmbedBuilder, REST, Routes, SlashCommandBuilder, MessageFlags, AttachmentBuilder } = require('discord.js');
+const { createCanvas, loadImage } = require('canvas');
 let config = {};
 try { config = require('./config'); } catch (e) {}
 const token = process.env.TOKEN || config.token;
@@ -118,20 +119,53 @@ const response = await fetch(apiUrl, {
   const soTienCong = Math.abs(amount);
             const tongTienMoi = data.points || 0;
 
-            const congTienEmbed = new EmbedBuilder()
-                .setColor(0xB8D8F8)
-                .setTitle('<a:arr_tho:1505588267175907479> 𓄲 Cộng tiền thành công!')
-                .setDescription(
-                    `###       **+${soTienCong.toLocaleString('vi-VN')} vnd** ´ˎ-\n\n` +
-                         `Khách hàng: **${targetUser}**\n` +
-                    `﹏ Số tiền đã chi: **${tongTienMoi.toLocaleString('vi-VN')} vnd**`
-                )
-                .setThumbnail(targetUser.displayAvatarURL({ dynamic: true }))
-                .setImage('https://cdn.discordapp.com/attachments/1558441740254445640/1583791634129231902/4a9cc360d0637929b16d3e2a48998ecb.jpg?ex=6b285527&is=6b2703a7&hm=a5c0e8dc6ee2591fb920f8044246f98c2667901b57a5a1713fe1422801d01e40&')
-                .setFooter({ text: message.guild.name })
-                .setTimestamp();
+              // 1. Tải ảnh nền mái hiên
+            const bgUrl = 'https://cdn.discordapp.com/attachments/1558441740254445640/1583791634129231902/4a9cc360d0637929b16d3e2a48998ecb.jpg?ex=6b285527&is=6b2703a7&hm=a5c0e8dc6ee2591fb920f8044246f98c2667901b57a5a1713fe1422801d01e40&';
+            const background = await loadImage(bgUrl);
 
-            return message.channel.send({ embeds: [congTienEmbed] });
+            // Tạo khung vẽ đúng bằng kích thước ảnh nền
+            const canvas = createCanvas(background.width, background.height);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+
+            // 2. Vẽ chữ đè vào vùng trắng bên dưới mái hiên
+            ctx.fillStyle = '2b2d31';
+""
+            ctx.font = 'bold 34px Sans';
+            ctx.fillText('<a:arr_tho:1505588267175907479> 𓄲 Cộng tiền thành công!', 45, 220);
+
+            ctx.font = 'bold 42px Sans';
+            ctx.fillText(`+${soTienCong.toLocaleString('vi-VN')} vnd ´ˎ-`, 65, 285);
+
+            ctx.font = 'bold 26px Sans';
+            ctx.fillText(`Khách hàng: ${targetUser.displayName}`, 45, 345);
+
+            ctx.font = '26px Sans';
+            ctx.fillText(`﹏ Số tiền đã chi: ${tongTienMoi.toLocaleString('vi-VN')} vnd`, 45, 390);
+
+            // Dòng tên server & thời gian ở đáy ảnh
+            ctx.fillStyle = '#5c5e66';
+            ctx.font = '20px Sans';
+            const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            ctx.fillText(`${message.guild.name}   •   Hôm nay lúc ${timeStr}`, 45, canvas.height - 30);
+
+            // 3. Vẽ Avatar người nhận ở góc phải
+            const avatarUrl = targetUser.displayAvatarURL({ extension: 'png', size: 256 });
+            const avatar = await loadImage(avatarUrl);
+            const avtSize = 145;
+            const avtX = canvas.width - avtSize - 45;
+            const avtY = 190;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(avtX, avtY, avtSize, avtSize, 20);
+            ctx.clip();
+            ctx.drawImage(avatar, avtX, avtY, avtSize, avtSize);
+            ctx.restore();
+
+            // 4. Xuất thành file ảnh và gửi lên Discord
+            const attachment = new AttachmentBuilder(canvas.toBuffer(), { name: 'congtien.png' });
+            return message.channel.send({ files: [attachment] });
         } catch (error) {
             console.error('Lỗi Tatsu API:', error);
             return message.reply(`❌ Lỗi khi gọi Tatsu API: ${error.message}`);
