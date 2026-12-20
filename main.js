@@ -442,7 +442,7 @@ client.on('interactionCreate', async (interaction) => {
                 );
             } else if (luaChon === 'gia_netflix') {
                 priceEmbed.setDescription(
-                    '## <a:arr_emoji_112:1527476159829250098>> Bảng Giá Netflix\n\n' +
+                    '## <a:arr_emoji_112:1527476159829250098> Bảng Giá Netflix\n\n' +
                     'Profile riêng:\n' +
                     '> 1 tháng: 55.000đ\n' +
                     '> 3 tháng: 165.000đ\n\n' +
@@ -451,7 +451,7 @@ client.on('interactionCreate', async (interaction) => {
                 );
             } else if (luaChon === 'gia_youtube') {
                 priceEmbed.setDescription(
-                    '## <a:emoji_120:1584204357404987412> YouTube Premium\n\n' +
+                    '## <:emoji_119:1584204275532439643> YouTube Premium\n\n' +
                     '**là dạng family, có thể gia hạn**\n' +
                     '> 1 tháng: 20.000đ\n' +
                     '> 3 tháng: 60.000đ\n' +
