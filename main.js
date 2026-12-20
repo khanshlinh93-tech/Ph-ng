@@ -183,48 +183,41 @@ if (targetUser.id !== interaction.user.id) {
         return interaction.editReply('❌ Chỉ Admin mới có quyền xem tiền của người khác!');
     }
 }
-    try {
-      const apiUrl = [
-        'https:/',
-        'api.tatsu.gg',
-        'v1',
-        'guilds',
-        interaction.guild.id,
-        'members',
-        targetUser.id,
-        'points'
-      ].join('/');
+   try {
+            const apiUrl = 'https://' + `api.tatsu.gg/v1/guilds/${interaction.guild.id}/members/${targetUser.id}/points`;
 
-      const response = await fetch(apiUrl, {
-        headers: { 'Authorization': tatsuApiKey }
-      });
+            const response = await fetch(apiUrl, {
+                headers: { 'Authorization': tatsuApiKey }
+            });
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
+            let points = 0;
+            if (response.ok) {
+                const data = await response.json();
+                points = data.points || 0;
+            } else if (response.status !== 404) {
+                throw new Error(`Tatsu API lỗi: ${response.status}`);
+            }
 
-      const data = await response.json();
-      const points = data.points || 0;
+            const embed = new EmbedBuilder()
+                .setColor(0xDA70D6)
+                .setAuthor({
+                    name: interaction.guild.name,
+                    iconURL: interaction.guild.iconURL({ dynamic: true })
+                })
+                .setThumbnail(targetUser.displayAvatarURL())
+                .setDescription([
+                    `<a:tim:1554524536769347671> **Thành viên:** ${targetUser.tag}`,
+                    `<a:arr_buom:1514525740958224444> Tổng tiền đã chi tiêu: **${points.toLocaleString('vi-VN')}đ**`
+                ].join('\n'))
+                .setFooter({ text: 'cảm ơn bạn đã ủng hộ server!' })
+                .setTimestamp();
 
-           const embed = new EmbedBuilder()
-            .setColor(0xDA70D6)
-            .setAuthor({
-                name: interaction.guild.name,
-                iconURL: interaction.guild.iconURL({ dynamic: true })
-            })
-            .setThumbnail(targetUser.displayAvatarURL())
-            .setDescription([
-                `<a:tim:1554524536769347671> **Thành viên:** ${targetUser.tag}`,
-                 `<a:arr_buom:1514525740958224444> Tổng tiền đã chi tiêu: **${points.toLocaleString('vi-VN')}đ**`
-            ])
-            .setFooter({ text: 'cảm ơn bạn đã ủng hộ server!' })
-            .setTimestamp();
-      await interaction.editReply({ embeds: [embed] });
-    } catch (error) {
-      console.error('Lỗi /xemtien:', error);
-      await interaction.editReply('❌ Không thể lấy dữ liệu lúc này.');
-    }
-  }
+            await interaction.editReply({ embeds: [embed] });
+        } catch (error) {
+            console.error('Lỗi /xemtien:', error);
+            await interaction.editReply('❌ Không thể lấy dữ liệu lúc này.');
+        }
+          }
 });
 
 client.login(token);
