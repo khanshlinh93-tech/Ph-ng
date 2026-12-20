@@ -115,7 +115,26 @@ const response = await fetch(apiUrl, {
             }
 
             const data = await response.json();
-return message.channel.send(`✅ Đã cộng **${Math.abs(amount).toLocaleString('en-US')}** cho ${targetUser}. Tổng tiền đã chi: **${data.points.toLocaleString('en-US')}**`);        } catch (error) {
+  const soTienCong = Math.abs(amount);
+            const tongTienMoi = data.points || 0;
+
+            const bannerEmbed = new EmbedBuilder()
+                .setColor(0xB8D8F8)
+                .setImage('https://media.discordapp.net/attachments/1558441740254445640/1583791634129231902/4a9cc360d0637929b16d3e2a48998ecb.jpg?ex=6b285527&is=6b2703a7&hm=a5c0e8dc6ee2591fb920f8044246f98c2667901b57a5a1713fe1422801d01e40&format=webp');
+
+            const congTienEmbed = new EmbedBuilder()
+                .setColor(0xB8D8F8)
+                .setTitle('<:emoji_107:1582770288507224165>𓄲 Cộng tiền thành công!')
+                .setDescription(
+                    `### **+${soTienCong.toLocaleString('vi-VN')} vnd** ´ˎ-\n\n` +
+                    `﹏ Số tiền đã chi: **${tongTienMoi.toLocaleString('vi-VN')} vnd**`
+                )
+                .setThumbnail(targetUser.displayAvatarURL({ dynamic: true }))
+                .setFooter({ text: message.guild.name })
+                .setTimestamp();
+
+              return message.channel.send({ embeds: [bannerEmbed, congTienEmbed] });
+        } catch (error) {
             console.error('Lỗi Tatsu API:', error);
             return message.reply(`❌ Lỗi khi gọi Tatsu API: ${error.message}`);
         }
