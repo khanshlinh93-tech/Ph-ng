@@ -69,14 +69,15 @@ try {
 client.on('messageCreate', async (message) => {
     if (message.author.bot) return;
 
-    // Kiểm tra xem người dùng đang gọi !dm hay !embed
     const isEmbed = message.content.toLowerCase().startsWith('!embed');
     const isDm = message.content.toLowerCase().startsWith('!dm');
     const isCongTien = message.content.toLowerCase().startsWith('!congtien');
     const isTruTien = message.content.toLowerCase().startsWith('!trutien');
-    if (!isEmbed && !isDm && !isCongTien && !isTruTien) return;
+    const isBangGia = message.content.toLowerCase().startsWith('!banggia');
 
-    // Dòng 79: Kiểm tra quyền Admin (hoặc giữ nguyên ManageGuild như cũ của bạn)
+    if (!isEmbed && !isDm && !isCongTien && !isTruTien && !isBangGia) return;
+
+    // Kiểm tra quyền Admin
     if (!message.member.permissions.has(PermissionsBitField.Flags.Administrator)) {
         return message.reply('❌ Chỉ Admin mới có quyền dùng lệnh này.');
     }
@@ -214,6 +215,52 @@ const response = await fetch(apiUrl, {
             console.error('Lỗi Tatsu API:', error);
             return message.reply(`❌ Lỗi khi gọi Tatsu API: ${error.message}`);
         }
+    }
+     if (isBangGia) {
+        const phanNoiDung = new TextDisplayBuilder().setContent(
+            '## Bảng giá Kiwii Store <a:arr_ngoi_sao:1514524921500536883>' +
+            '>>> Chọn sản phẩm bạn quan tâm ở menu phía dưới để xem giá\n' +
+            'Tạo phiếu mua hàng tại <#1510517481087963158> để được hỗ trợ nhanh nhất.'
+        );
+
+        const khungAnh = new MediaGalleryBuilder().addItems(
+            new MediaGalleryItemBuilder()
+                .setURL('https://cdn.discordapp.com/attachments/1558441740254445640/1584121325117505616/Cinnamoroll.jfif?ex=6b28df73&is=6b278df3&hm=b1717af027d0f5abcc720b276bb0174ff3faeef5f06d150141ea52c07c797423&')
+        );
+
+        const menuSanPham = new StringSelectMenuBuilder()
+            .setCustomId('menu_bang_gia_kiwii')
+            .setPlaceholder('Xem giá sản phẩm tại đây!')
+            .addOptions(
+                new StringSelectMenuOptionBuilder()
+                    .setLabel('Nitro Boost')
+                    .setDescription('Xem bảng giá gói Nitro')
+                    .setValue('gia_nitro')
+                    .setEmoji('<:emoji_95:1582769483653849088>'),
+                new StringSelectMenuOptionBuilder()
+                    .setLabel('Server Boost')
+                    .setDescription('Xem bảng giá nâng cấp Server')
+                    .setValue('gia_boost')
+                    .setEmoji('<:emoji_98:1582769704035033269>'),
+                new StringSelectMenuOptionBuilder()
+                    .setLabel('Trang trí hồ sơ (Decorations)')
+                    .setDescription('Xem bảng giá Avatar / Hiệu ứng')
+                    .setValue('gia_deco')
+                    .setEmoji('<:emoji_99:1582769766681018490>')
+            );
+
+        const hangMenu = new ActionRowBuilder().addComponents(menuSanPham);
+
+        const khungBangGia = new ContainerBuilder()
+            .addTextDisplayComponents(phanNoiDung)
+            .addMediaGalleryComponents(khungAnh)
+            .addActionRowComponents(hangMenu);
+
+        await message.delete().catch(() => {});
+        return message.channel.send({
+            components: [khungBangGia],
+            flags: MessageFlags.IsComponentsV2
+        });
     }
     const target = message.mentions.users.first();
     // Cắt bỏ chữ !dm hoặc !embed và @user để lấy nội dung
