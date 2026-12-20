@@ -238,7 +238,7 @@ const response = await fetch(apiUrl, {
                     .setValue('gia_nitro')
                     .setEmoji('<:emoji_95:1582769483653849088>'),
                 new StringSelectMenuOptionBuilder()
-                .setLabel('Nitro Boost (gia hạn')
+                .setLabel('Nitro Boost (gia hạn)')
                 .setDescription('Nitro gia hạn không cần nuôi mail')
                 .setValue('gia_nitro_khong_nuoi')
                 .setEmoji('<:emoji_117:1584203503348228147>'),
@@ -259,7 +259,7 @@ const response = await fetch(apiUrl, {
                     .setEmoji('<:emoji_110:1582770446275710996>'),
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Netflix Premium')
-                    .setDescription('Xem bảng netflix ')
+                    .setDescription('Xem bảng giá netflix ')
                     .setValue('gia_netflix')
                     .setEmoji('<:emoji_109:1582770375769587824>'),
                 new StringSelectMenuOptionBuilder()
