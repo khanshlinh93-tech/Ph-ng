@@ -434,7 +434,7 @@ client.on('interactionCreate', async (interaction) => {
                     '146.000đ  <a:muiten:1584203138011889734> 103.000đ\n' +
                     '189.000đ  <a:muiten:1584203138011889734> 130.000đ'
                 );
-        } else if (LuaChon === 'gia_decogift') 
+         } else if (luaChon === 'gia_decogift') {
 
                     '## <a:emoji_123:1584180197307982005> Decor Gift\n\n' +
                     '66.000đ  <a:muiten:1584203138011889734>  36.000đ\n' +
@@ -449,7 +449,7 @@ client.on('interactionCreate', async (interaction) => {
                     '220.000đ  <a:muiten:1584203138011889734>  140.000đ\n' +
                     '300.000đ  <a:muiten:1584203138011889734>  200.000đ\n' +
                     '415.000đ  <a:muiten:1584203138011889734>  282.000đ'
-       else if (luaChon === 'gia_netflix') {
+         } else if (luaChon === 'gia_netflix') {
             priceEmbed
                 .setDescription(
                     '## <a:emoji_119:1584204275532439643> Bảng Giá Netflix\n\n' +
