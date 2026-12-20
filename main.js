@@ -203,7 +203,7 @@ const response = await fetch(apiUrl, {
                 .setDescription(
                     `### **-${soTienTru.toLocaleString('vi-VN')} vnd**\n` +
                     `Khách hàng: **${targetUser}**\n` +
-                    `Tổng tiền chi: **${tongTienMoi.toLocaleString('vi-VN')} vnd´ˎ-**`
+                    `── Tổng tiền chi: **${tongTienMoi.toLocaleString('vi-VN')} vnd´ˎ-**`
                 )
                 .setThumbnail(targetUser.displayAvatarURL({ dynamic: true }))
                 .setFooter({ text: message.guild.name })
