@@ -218,7 +218,7 @@ const response = await fetch(apiUrl, {
     }
      if (isBangGia) {
         const phanNoiDung = new TextDisplayBuilder().setContent(
-            '## Bảng giá Kiwii Store <a:arr_ngoi_sao:1514524921500536883>' +
+            '## Bảng giá Kiwii Store <a:arr_ngoi_sao:1514524921500536883>\n\n' +
             '>>> Chọn sản phẩm bạn quan tâm ở menu phía dưới để xem giá\n' +
             'Tạo phiếu mua hàng tại <#1510517481087963158> để được hỗ trợ nhanh nhất.'
         );
