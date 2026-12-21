@@ -510,30 +510,38 @@ client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
   if (!message.content.startsWith('!qr')) return;
 
-  const args = message.content.slice(3).trim().split(/\s+/);
-  const amount = parseAmount(args[0]);
-  if (!amount) {
-    return message.reply('Nhập số tiền hợp lệ nhé, ví dụ: `!qr 35000` hoặc `!qr 35k`.');
+  console.log('[QR] Nhan lenh:', message.content);
+
+  try {
+    const args = message.content.slice(3).trim().split(/\s+/);
+    const amount = parseAmount(args[0]);
+    if (!amount) {
+      return await message.reply('Nhập số tiền hợp lệ nhé, ví dụ: `!qr 35000` hoặc `!qr 35k`.');
+    }
+
+    const bank = 'LPB';
+    const account = '0328615189';
+    const accountName = 'NGUYEN DINH PHUONG THAO';
+    const memo = encodeURIComponent(args.slice(1).join(' ') || `TT ${amount}`);
+
+    const qrUrl =
+       'https://vietqr.io' +
+      `/image/${bank}-${account}-compact2.png` +
+      `?amount=${amount}&addInfo=${memo}&accountName=${encodeURIComponent(accountName)}`;
+
+    await message.reply({
+      embeds: [{
+        title: `QR chuyển khoản — ${amount.toLocaleString('vi-VN')}đ`,
+        description: `STK: **${account}** (LPBank)\nNội dung: \`${decodeURIComponent(memo)}\``,
+        image: { url: qrUrl },
+        color: 0xB8D8F8,
+      }],
+    });
+  } catch (err) {
+    console.error('[QR ERROR]', err);
   }
+});
 
-  const bank = 'LP'; // Đổi thành mã ngân hàng của bạn (VD: MB, VCB, TCB, ACB, BIDV...)
-  const account = '0328615189'; // Đổi thành STK của bạn
-  const accountName = 'NGUYEN DINH PHUONG THAO'; // Đổi thành tên chủ TK (viết hoa, không dấu)
-  const memo = encodeURIComponent(args.slice(1).join(' ') || `TT ${amount}`);
-
-  const qrUrl =
-    `https://vietqr.app/img?acc=0328615189&bank=LPBank&holder=NGUYEN+DINH+PHUONG+THAO&template=compact&showinfo=true` +
-    `?amount=${amount}&addInfo=${memo}&accountName=${encodeURIComponent(accountName)}`;
-
-  return message.reply({
-    embeds: [{
-      title: `QR chuyển khoản — ${amount.toLocaleString('vi-VN')}đ`,
-      description: `STK: **${account}** (${bank})\nNội dung: \`${decodeURIComponent(memo)}\``,
-      image: { url: qrUrl },
-      color: 0xB8D8F8,
-    }],
-  });
-});  
 client.login(token);
 
 const http = require('http');
