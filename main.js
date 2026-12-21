@@ -519,35 +519,42 @@ client.on('messageCreate', async (message) => {
       return await message.reply('Nhập số tiền hợp lệ nhé, ví dụ: `!qr 35000` hoặc `!qr 35k`.');
     }
 
-    const bank = 'LPB';
+      const bankBin = '970449'; // Mã BIN chuẩn ngân hàng LPBank (LienVietPostBank)
     const account = '0328615189';
-    const accountName = 'NGUYEN DINH PHUONG THAO';
     const rawMemo = args.slice(1).join(' ') || `TT ${amount}`;
-    const memo = encodeURIComponent(rawMemo);
-    const encodedName = encodeURIComponent(accountName);
 
-    const qrUrl =
-      'https://' + 'img.vietqr.io' +
-      `/image/${bank}-${account}-compact2.png` +
-      `?amount=${amount}&addInfo=${memo}&accountName=${encodedName}`;
-
-    const res = await fetch(qrUrl);
-    if (!res.ok) {
-      throw new Error(`VietQR tra ve loi HTTP ${res.status}`);
+    // Tạo chuỗi chuẩn VietQR EMVCo
+    function buildVietQR(bin, acc, amt, memo) {
+      const f = (id, val) => id + String(val.length).padStart(2, '0') + val;
+      const merchantAcc = f('00', 'A000000727') + f('01', f('00', bin) + f('01', acc)) + f('02', 'QRIBFTTA');
+      const addData = f('08', memo);
+      let payload = f('00', '01') + f('01', '12') + f('38', merchantAcc) + f('53', '704') + f('54', String(amt)) + f('58', 'VN') + f('62', addData) + '6304';
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+      }
+      return payload + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
     }
 
+    const qrText = buildVietQR(bankBin, account, amount, rawMemo);
+      const qrUrl =
+      'https://' + 'api.' + 'qrserver.com' +
+      `/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrText)}`;
+
+    const res = await fetch(qrUrl);
+    if (!res.ok) throw new Error(`QR Server loi ${res.status}`);
     const imgBuffer = Buffer.from(await res.arrayBuffer());
     const qrFile = new AttachmentBuilder(imgBuffer, { name: 'vietqr.png' });
 
-    await message.reply({
-      embeds: [{
-        title: `QR chuyển khoản — ${amount.toLocaleString('vi-VN')}đ`,
-        description: `STK: **${account}** (LPBank)\nNội dung: \`${rawMemo}\``,
-        image: { url: 'attachment://vietqr.png' },
-        color: 0xB8D8F8,
-      }],
-      files: [qrFile],
-    });
+    const embed = new EmbedBuilder()
+      .setTitle(`QR chuyển khoản — ${amount.toLocaleString('vi-VN')}đ`)
+      .setDescription(`Ngân hàng: **LPBank**\nSTK: **${account}**\nChủ TK: **NGUYEN DINH PHUONG THAO**\nNội dung: \`${rawMemo}\``)
+      .setImage('attachment://vietqr.png')
+      .setColor(0xB8D8F8);
+
+    await message.reply({ embeds: [embed], files: [qrFile] });
+       
   } catch (err) {
     console.error('[QR ERROR]', err);
   }
