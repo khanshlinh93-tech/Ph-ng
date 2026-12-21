@@ -539,8 +539,8 @@ client.on('messageCreate', async (message) => {
 
     const qrText = buildVietQR(bankBin, account, amount, rawMemo);
       const qrUrl =
-      'https://' + 'api.' + 'qrserver.com' +
-      `/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrText)}`;
+    'https://' + 'api.' + 'qrserver.com' +
+    `/v1/create-qr-code/?size=280x280&margin=16&color=1E293B&bgcolor=FFFFFF&data=${encodeURIComponent(qrText)}`;
 
     const res = await fetch(qrUrl);
     if (!res.ok) throw new Error(`QR Server loi ${res.status}`);
