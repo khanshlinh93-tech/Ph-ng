@@ -523,19 +523,28 @@ client.on('messageCreate', async (message) => {
     const account = '0328615189';
     const accountName = 'NGUYEN DINH PHUONG THAO';
     const memo = encodeURIComponent(args.slice(1).join(' ') || `TT ${amount}`);
-
-    const qrUrl =
-        'https://' + 'img.vietqr.io' +
+const qrUrl =
+      'https://' + 'img.vietqr.io' +
       `/image/${bank}-${account}-compact2.png` +
       `?amount=${amount}&addInfo=${memo}&accountName=${encodeURIComponent(accountName)}`;
+
+    const res = await fetch(qrUrl);
+    if (!res.ok) {
+      throw new Error(`VietQR tra ve loi HTTP ${res.status}`);
+    }
+    const imgBuffer = Buffer.from(await res.arrayBuffer());
 
     await message.reply({
       embeds: [{
         title: `QR chuyển khoản — ${amount.toLocaleString('vi-VN')}đ`,
         description: `STK: **${account}** (LPBank)\nNội dung: \`${decodeURIComponent(memo)}\``,
-        image: { url: qrUrl },
+        image: { url: 'attachment://vietqr.png' },
         color: 0xB8D8F8,
       }],
+      files: [{
+        attachment: imgBuffer,
+        name: 'vietqr.png',
+         }],
     });
   } catch (err) {
     console.error('[QR ERROR]', err);
