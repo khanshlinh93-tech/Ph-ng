@@ -525,7 +525,7 @@ client.on('messageCreate', async (message) => {
     const memo = encodeURIComponent(args.slice(1).join(' ') || `TT ${amount}`);
 
     const qrUrl =
-       'https://vietqr.io' +
+        'https://' + 'img.vietqr.io' +
       `/image/${bank}-${account}-compact2.png` +
       `?amount=${amount}&addInfo=${memo}&accountName=${encodeURIComponent(accountName)}`;
 
