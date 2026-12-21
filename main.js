@@ -508,6 +508,36 @@ client.on('interactionCreate', async (interaction) => {
 
 client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
+  
+    // --- DÁN CODE LỆNH +SEND VÀO ĐÂY (NGAY TRƯỚC DÒNG 561) ---
+    if (message.content.startsWith('+send ')) {
+      if (!message.member.permissions.has(PermissionFlagsBits.ManageMessages)) {
+        return message.reply('Bạn không có quyền dùng lệnh này.');
+      }
+
+      const targetChannel = message.mentions.channels.first();
+      if (!targetChannel) {
+        return message.reply('Sai cú pháp! Hãy dùng: `+send #ten-kenh Nội dung`');
+      }
+
+      const content = message.content.replace(/^\+send\s+<#\d+>\s*/, '').trim();
+      const files = message.attachments.map((attachment) => attachment.url);
+
+      if (!content && files.length === 0) {
+        return message.reply('Bạn chưa nhập nội dung hoặc đính kèm ảnh.');
+      }
+
+      try {
+        await targetChannel.send({
+          content: content || null,
+          files: files,
+        });
+        await message.delete().catch(() => {});
+      } catch (error) {
+        console.error(error);
+        message.reply('Không thể gửi tin nhắn vào kênh đó.');
+      }
+    }
   if (!message.content.startsWith('!qr')) return;
 
   console.log('[QR] Nhan lenh:', message.content);
@@ -559,36 +589,6 @@ client.on('messageCreate', async (message) => {
     console.error('[QR ERROR]', err);
   }
     
-
-    // --- DÁN CODE LỆNH +SEND VÀO ĐÂY (NGAY TRƯỚC DÒNG 561) ---
-    if (message.content.startsWith('+send ')) {
-      if (!message.member.permissions.has(PermissionFlagsBits.ManageMessages)) {
-        return message.reply('Bạn không có quyền dùng lệnh này.');
-      }
-
-      const targetChannel = message.mentions.channels.first();
-      if (!targetChannel) {
-        return message.reply('Sai cú pháp! Hãy dùng: `+send #ten-kenh Nội dung`');
-      }
-
-      const content = message.content.replace(/^\+send\s+<#\d+>\s*/, '').trim();
-      const files = message.attachments.map((attachment) => attachment.url);
-
-      if (!content && files.length === 0) {
-        return message.reply('Bạn chưa nhập nội dung hoặc đính kèm ảnh.');
-      }
-
-      try {
-        await targetChannel.send({
-          content: content || null,
-          files: files,
-        });
-        await message.delete().catch(() => {});
-      } catch (error) {
-        console.error(error);
-        message.reply('Không thể gửi tin nhắn vào kênh đó.');
-      }
-    }
     // --------------------------------------------------------
 
   }); // <--- Đây là dòng 561 cũ của bạn
