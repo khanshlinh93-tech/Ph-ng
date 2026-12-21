@@ -497,7 +497,43 @@ client.on('interactionCreate', async (interaction) => {
 });
                 
 
-      
+    function parseAmount(raw) {
+  if (!raw) return null;
+  const cleaned = raw.toLowerCase().replace(/,/g, '').trim();
+  if (cleaned.endsWith('k')) return Math.round(parseFloat(cleaned) * 1000);
+  if (cleaned.endsWith('m')) return Math.round(parseFloat(cleaned) * 1_000_000);
+  const num = Number(cleaned);
+  return Number.isFinite(num) && num > 0 ? Math.round(num) : null;
+}
+
+client.on('messageCreate', async (message) => {
+  if (message.author.bot) return;
+  if (!message.content.startsWith('!qr')) return;
+
+  const args = message.content.slice(3).trim().split(/\s+/);
+  const amount = parseAmount(args[0]);
+  if (!amount) {
+    return message.reply('Nhập số tiền hợp lệ nhé, ví dụ: `!qr 35000` hoặc `!qr 35k`.');
+  }
+
+  const bank = 'LP'; // Đổi thành mã ngân hàng của bạn (VD: MB, VCB, TCB, ACB, BIDV...)
+  const account = '0328615189'; // Đổi thành STK của bạn
+  const accountName = 'NGUYEN DINH PHUONG THAO'; // Đổi thành tên chủ TK (viết hoa, không dấu)
+  const memo = encodeURIComponent(args.slice(1).join(' ') || `TT ${amount}`);
+
+  const qrUrl =
+    `https://vietqr.app/img?acc=0328615189&bank=LPBank&holder=NGUYEN+DINH+PHUONG+THAO&template=compact&showinfo=true` +
+    `?amount=${amount}&addInfo=${memo}&accountName=${encodeURIComponent(accountName)}`;
+
+  return message.reply({
+    embeds: [{
+      title: `QR chuyển khoản — ${amount.toLocaleString('vi-VN')}đ`,
+      description: `STK: **${account}** (${bank})\nNội dung: \`${decodeURIComponent(memo)}\``,
+      image: { url: qrUrl },
+      color: 0xB8D8F8,
+    }],
+  });
+});  
 client.login(token);
 
 const http = require('http');
