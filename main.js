@@ -315,7 +315,7 @@ const response = await fetch(apiUrl, {
         await message.delete().catch(err => console.error('Lỗi xóa tin nhắn:', err.message));
 
         // Nhắc tên bạn kèm thông báo
-        await message.channel.send(`${message.author} Đã gửi DM cho ${target.tag}.`);
+          await message.channel.send(`${message.author} Đã gửi ${isEmbed ? 'Embed' : 'DM'} cho ${target.tag}.`);
     } catch (err) {
         console.error('Lỗi gửi DM chi tiết:', err);
         await message.reply(`Không gửi được DM cho ${target.tag} (có thể người dùng đã tắt DM)`);
