@@ -506,8 +506,34 @@ client.on('interactionCreate', async (interaction) => {
   return Number.isFinite(num) && num > 0 ? Math.round(num) : null;
 }
 
+const WATCH_CHANNEL_ID = '1583338022395711630';
+const TICKET_CATEGORY_ID = '1584546232842457229'; 
+const STAFF_ROLE_ID = '1498243797631500328';
+
+
 client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
+
+  // === DÁN VÀO DÒNG 511 ===
+  if (message.channelId === WATCH_CHANNEL_ID) {
+    // 1. Tìm kênh ticket nằm trong Category Ticket mà member này có quyền truy cập
+    const ticketChannel = message.guild.channels.cache.find(
+      (ch) =>
+        ch.parentId === TICKET_CATEGORY_ID &&
+        ch.isTextBased() &&
+        ch.permissionOverwrites.cache.has(message.author.id) // Kênh được cấp quyền riêng cho member này
+    );
+
+    if (!ticketChannel) return; // Nếu member chưa mở ticket nào thì bỏ qua
+
+    // 2. Gửi thông báo vào đúng kênh ticket của member đó
+    await ticketChannel.send({
+      content: `Ticket đã legit thành công. <@&${STAFF_ROLE_ID}> lo mà check rồi đóng ticket đi nhe <a:emoji_131:1584760589350076459>`,
+      allowedMentions: { roles: [STAFF_ROLE_ID] },
+    });
+
+    return;
+  }
   
     // --- DÁN CODE LỆNH +SEND VÀO ĐÂY (NGAY TRƯỚC DÒNG 561) ---
     if (message.content.startsWith('+send ')) {
