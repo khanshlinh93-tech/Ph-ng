@@ -446,7 +446,7 @@ client.on('interactionCreate', async (interaction) => {
                      '415.000đ  <a:muiten:1584203138011889734>  282.000đ\n\n' +
     '<:chibi:1582782776598462586> **Deco gift dạng badge giữ trong acc: +3k**\n' +
     '> • **Yêu cầu:** Không cần login acc, gửi link deco trực tiếp.\n' +
-    '> • **Cách mua:** Mở ticket ngay tại <# https://discord.com/channels/1483387861167509556/1510517481087963158>'
+    '> • **Cách mua:** Mở ticket ngay tại https://discord.com/channels/1483387861167509556/1510517481087963158'
            );
 } else if (luaChon === 'gia_netflix') {
                 priceEmbed.setDescription(
