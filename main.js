@@ -225,7 +225,7 @@ const response = await fetch(apiUrl, {
 
         const khungAnh = new MediaGalleryBuilder().addItems(
             new MediaGalleryItemBuilder()
-                .setURL('https://discord.com/channels/@me/1558441740254445640/1586341867803381881')
+                .setURL('https://cdn.discordapp.com/attachments/1558441740254445640/1586341866356473930/D8217395-3F2C-45C5-869C-CDB8A7E29235.gif?ex=6b30f37d&is=6b2fa1fd&hm=c49be49345d61bb487da88b8fe7e8924084e989dcae5c6e1a98368a71fd1ba20&')
         );
 
         const menuSanPham = new StringSelectMenuBuilder()
@@ -446,7 +446,7 @@ client.on('interactionCreate', async (interaction) => {
                      '415.000đ  <a:muiten:1584203138011889734>  282.000đ\n\n' +
     '<:chibi:1582782776598462586> **Deco gift dạng badge giữ trong acc: +3k**\n' +
     '> • **Yêu cầu:** Không cần login acc, gửi link deco trực tiếp.\n' +
-    '> • **Cách mua:** Mở ticket ngay tại <https://discord.com/channels/1483387861167509556/1510517481087963158>'
+    '> • **Cách mua:** Mở ticket ngay tại <#https://discord.com/channels/1483387861167509556/1510517481087963158>'
            );
 } else if (luaChon === 'gia_netflix') {
                 priceEmbed.setDescription(
