@@ -225,7 +225,7 @@ const response = await fetch(apiUrl, {
 
         const khungAnh = new MediaGalleryBuilder().addItems(
             new MediaGalleryItemBuilder()
-                .setURL('https://cdn.discordapp.com/attachments/1558441740254445640/1584128957966590024/image.png?ex=6b28e68f&is=6b27950f&hm=8b14e69977fa40ec86ba21950356b6a419705941963544daa0d73d36812136d4&')
+                .setURL('https://cdn.discordapp.com/attachments/1558441740254445640/1586340140639322134/CFE76672-AE29-4E1E-95E2-110C251B183B.gif?ex=6b30f1e2&is=6b2fa062&hm=0eb0586ff4049741dc41846c052a964af6b93153647c2c03040a2a51469acb4c&')
         );
 
         const menuSanPham = new StringSelectMenuBuilder()
