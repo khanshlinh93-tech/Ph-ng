@@ -443,9 +443,12 @@ client.on('interactionCreate', async (interaction) => {
                     '205.000đ  <a:muiten:1584203138011889734>  115.000đ\n' +
                     '220.000đ  <a:muiten:1584203138011889734>  140.000đ\n' +
                     '300.000đ  <a:muiten:1584203138011889734>  200.000đ\n' +
-                    '415.000đ  <a:muiten:1584203138011889734>  282.000đ'
-                );
-            } else if (luaChon === 'gia_netflix') {
+                     '415.000đ  <a:muiten:1584203138011889734>  282.000đ\n\n' +
+    '<:chibi:1582782776598462586> **Deco gift dạng badge giữ trong acc: +3k**\n' +
+    '> • **Yêu cầu:** Không cần login acc, gửi link deco trực tiếp.\n' +
+    '> • **Cách mua:** Mở ticket ngay tại <https://discord.com/channels/1483387861167509556/1510517481087963158>'
+           );
+} else if (luaChon === 'gia_netflix') {
                 priceEmbed.setDescription(
                     '## <a:arr_emoji_112:1527476159829250098> Bảng Giá Netflix\n\n' +
                     'Profile riêng:\n' +
