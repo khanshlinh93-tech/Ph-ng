@@ -268,3 +268,81 @@ module.exports = {
         }, 5000);
     }
 };
+ // 4. LỆNH XÁC NHẬN ĐƠN HÀNG (+od <tên đơn>)
+    orderCommand: async (message) => {
+        const isStaff =
+            message.member.roles.cache.has(STAFF_ROLE_ID) ||
+            message.member.permissions.has(PermissionsBitField.Flags.Administrator);
+
+        if (!isStaff) return;
+
+        const isTicketChannel =
+            message.channel.parentId === CATEGORY_BUY_ID ||
+            message.channel.parentId === CATEGORY_SUPPORT_ID ||
+            message.channel.name.startsWith('buy-') ||
+            message.channel.name.startsWith('support-') ||
+            message.channel.name.startsWith('od-');
+
+        if (!isTicketChannel) {
+            return message.reply('❌ Lệnh `+od` chỉ dùng được bên trong kênh ticket!');
+        }
+
+        const tenDon = message.content.slice(3).trim();
+        if (!tenDon) {
+            return message.reply('⚠️ Vui lòng nhập tên đơn hàng! Ví dụ: `+od hihi`');
+        }
+
+        // Nối thêm tên đơn vào cuối tên kênh hiện tại (vd: buy-fadedkiss -> buy-fadedkiss-hihi)
+        const tenDonSach = tenDon.toLowerCase().replace(/\s+/g, '-');
+        const tenKenhMoi = `${message.channel.name}-${tenDonSach}`;
+        await message.channel.setName(tenKenhMoi).catch(() => {});
+
+        // Tìm chủ nhân ticket
+        let customerId = null;
+        if (message.channel.topic && message.channel.topic.startsWith('TicketOwner:')) {
+            customerId = message.channel.topic.split(':')[1];
+        } else {
+            const userOverwrite = message.channel.permissionOverwrites.cache.find(
+                ow => ow.type === 1 && ow.id !== message.client.user.id
+            );
+            if (userOverwrite) customerId = userOverwrite.id;
+        }
+
+        // Embed gửi về DM cho khách
+        const dmEmbed = new EmbedBuilder()
+            .setColor(PANEL_CONFIG.mauVien)
+            .setTitle('<a:timtim:1584761012652081202> Thông báo nhỏ đến khách iu!')
+            .setDescription(
+                `> Sản phẩm khách iu vừa đặt là hàng pre-order. Vì vậy, khách iu vui lòng kiên nhẫn chờ sốp xử lý đơn hàng trong khoảng **24–48 giờ** nha!\n` +
+                `> Sốp sẽ cố gắng hoàn tất và gửi sản phẩm đến khách iu trong thời gian sớm nhất có thể. <:kw_dorogrin:1531541893047910550>\n\n` +
+                `Cảm ơn khách iu đã tin tưởng, lựa chọn và ủng hộ **kiwi**! Chúc khách iu có một trải nghiệm mua sắm thật vui vẻ nhe! `
+            )
+            .setFooter({ text: PANEL_CONFIG.footerText })
+            .setTimestamp();
+
+        // Embed thông báo hiển thị trong kênh Ticket
+        const ticketEmbed = new EmbedBuilder()
+            .setColor(PANEL_CONFIG.mauVien)
+            .setTitle('⏳ ĐƠN HÀNG ĐANG ĐƯỢC XỬ LÝ')
+            .setDescription(
+                `• **Khách hàng:** ${customerId ? `<@${customerId}>` : 'Khách hàng'}\n` +
+                `• **Sản phẩm / Đơn:** \`${tenDon}\`\n` +
+                `• **Trạng thái:** Đang xử lý (24–48h)\n\n` +
+                `Đơn hàng đã được ghi nhận, shop sẽ sớm xử lí và gửi sản phẩm tới khách iu ạ <:kw_om_hoa:1542549499187036210>`
+            )
+            .setTimestamp();
+
+        // Gửi DM về cho khách
+        if (customerId) {
+            const customer = await message.client.users.fetch(customerId).catch(() => null);
+            if (customer) {
+                await customer.send({ embeds: [dmEmbed] }).catch(() => {});
+            }
+        }
+
+        // Gửi thông báo vào kênh Ticket
+        await message.channel.send({
+            content: customerId ? `<@${customerId}>` : null,
+            embeds: [ticketEmbed]
+        });
+    }
