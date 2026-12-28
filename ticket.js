@@ -307,8 +307,9 @@ module.exports = {
                 `> Sản phẩm khách iu vừa đặt là hàng pre-order. Vì vậy, khách iu vui lòng kiên nhẫn chờ sốp xử lý đơn hàng trong khoảng **24–48 giờ** nha!\n` +
                 `> Sốp sẽ cố gắng hoàn tất và gửi sản phẩm đến khách iu trong thời gian sớm nhất có thể. <:kw_dorogrin:1531541893047910550>\n\n` +
                 `Cảm ơn khách iu đã tin tưởng, lựa chọn và ủng hộ **kiwi**! Chúc khách iu có một trải nghiệm mua sắm thật vui vẻ! <a:timtim:1584761012652081202>`
-                 .setImage('https://cdn.discordapp.com/attachments/1535884106670276698/1587088566893281322/438F9740-71B6-46D5-9A18-9CE1EA71A476.gif?ex=6b33aae9&is=6b325969&hm=f7be291a489053e8a1cba6a69b78fc74f0b42cb598354bbf9f0603de3d71312c&')
+               
             )
+             .setImage('https://cdn.discordapp.com/attachments/1535884106670276698/1587088566893281322/438F9740-71B6-46D5-9A18-9CE1EA71A476.gif?ex=6b33aae9&is=6b325969&hm=f7be291a489053e8a1cba6a69b78fc74f0b42cb598354bbf9f0603de3d71312c&')
             .setFooter({ text: PANEL_CONFIG.footerText })
             .setTimestamp();
 
@@ -320,8 +321,9 @@ module.exports = {
                 `• **Sản phẩm / Đơn:** \`${tenDon}\`\n` +
                 `• **Trạng thái:** Đang xử lý (24–48h)\n\n` +
                 `Đơn hàng đã được ghi nhận, shop sẽ sớm xử lí và gửi sản phẩm tới khách iu ạ <:kw_om_hoa:1542549499187036210>`
-             .setImage('https://cdn.discordapp.com/attachments/1535884106670276698/1587088566893281322/438F9740-71B6-46D5-9A18-9CE1EA71A476.gif?ex=6b33aae9&is=6b325969&hm=f7be291a489053e8a1cba6a69b78fc74f0b42cb598354bbf9f0603de3d71312c&')
+            
             )
+             .setImage('https://cdn.discordapp.com/attachments/1535884106670276698/1587088566893281322/438F9740-71B6-46D5-9A18-9CE1EA71A476.gif?ex=6b33aae9&is=6b325969&hm=f7be291a489053e8a1cba6a69b78fc74f0b42cb598354bbf9f0603de3d71312c&')
             .setTimestamp();
 
         if (customerId) {
