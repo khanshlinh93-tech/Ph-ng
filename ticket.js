@@ -11,7 +11,8 @@ const {
 const CATEGORY_BUY_ID = '1584546232842457229';         // Category chứa các kênh sau khi bấm Ticket Buy
 const CATEGORY_SUPPORT_ID = '1584546563697545216'; // Category chứa các kênh sau khi bấm Ticket Support
 const STAFF_ROLE_ID = '1541326500463124531';       // ID Role nhân viên hỗ trợ
-const MAX_TICKETS = 4;                             // Số lượng ticket tối đa mỗi người
+const MAX_TICKETS = 4; 
+const LOG_CHANNEL_ID = '1498503086371508305'; // ID kênh lưu lịch sử ticket trong server (để trống '' nếu không dùng)                            // Số lượng ticket tối đa mỗi người
 
 // ================= 2. TỰ CHỈNH SỬA NỘI DUNG BẢNG TICKET =================
 const PANEL_CONFIG = {
