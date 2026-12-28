@@ -18,10 +18,9 @@ const PANEL_CONFIG = {
     mauVien: '#ffb6c1', // Mã màu viền bên trái (hồng pastel)
     tieuDe: '✦ Kiwii\'s tickets 𐙚',
     noiDung: 
-             '︶︶︶︶︶︶︶︶୨୧︶︶︶︶︶︶︶︶\n' +
         '╭・ Vui lòng mở ticket đúng mục/mục đích.\n\n' +
-        '**Buy:** mua sản phẩm.\n' +
-        ' **Sup:** hỗ trợ và giải đáp thắc mắc.\n' +
+        '> **Buy:** mua sản phẩm.\n' +
+        '> **Sup:** hỗ trợ và giải đáp thắc mắc.\n' +
         '───────────────────────\n\n' +
         '<a:kw_canh_bao:1505779536061796513> **LƯU Ý:** Vui lòng không mở ticket với mục đích troll, spam hoặc phá rối.\n' +
         'Những trường hợp cố tình vi phạm có thể bị xử lý bằng hình thức ban',
