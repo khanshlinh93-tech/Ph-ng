@@ -213,7 +213,7 @@ module.exports = {
                 name: `transcript-${message.channel.name}.txt`
             };
 
-            // 3. Tìm chủ nhân ticket
+             // 3. Tìm chủ nhân ticket
             let customerId = null;
             if (message.channel.topic && message.channel.topic.startsWith('TicketOwner:')) {
                 customerId = message.channel.topic.split(':')[1];
@@ -224,24 +224,38 @@ module.exports = {
                 if (userOverwrite) customerId = userOverwrite.id;
             }
 
-            // 4. Gửi Embed thông báo kèm File đính kèm
+            // Tạo Embed dùng chung cho cả Member và Kênh Log
+            const logEmbed = new EmbedBuilder()
+                .setColor(PANEL_CONFIG.mauVien)
+                .setTitle('📄 LỊCH SỬ TICKET ĐÃ ĐÓNG')
+                .setDescription(
+                    `• **Ticket:** \`#${message.channel.name}\`\n` +
+                    `• **Khách hàng:** ${customerId ? `<@${customerId}>` : 'Không xác định'}\n` +
+                    `• **Đóng bởi:** ${message.author}\n\n` +
+                    `File transcript chi tiết được đính kèm bên trên nhé! <a:thank:1584466392906862664>`
+                )
+                .setFooter({ text: PANEL_CONFIG.footerText })
+                .setTimestamp();
+
+            // 4A. Gửi về DM cho Member
             if (customerId) {
                 const customer = await message.client.users.fetch(customerId).catch(() => null);
                 if (customer) {
-                    const logEmbed = new EmbedBuilder()
-                        .setColor(PANEL_CONFIG.mauVien)
-                        .setTitle('📄 LỊCH SỬ TICKET ĐÃ ĐÓNG')
-                        .setDescription(
-                            `Ticket **#${message.channel.name}** của bạn tại **${message.guild.name}** đã được đóng.\n` +
-                            `Đây là file transcript ticket của bạn nhé! <a:thank:1584466392906862664>`
-                        )
-                        .setFooter({ text: PANEL_CONFIG.footerText })
-                        .setTimestamp();
-
                     await customer.send({
                         embeds: [logEmbed],
                         files: [transcriptFile]
                     }).catch(() => {});
+                }
+            }
+
+            // 4B. Gửi vào kênh Log Ticket của Server (NẰM NGAY DƯỚI ĐOẠN GỬI CHO MEMBER)
+            if (LOG_CHANNEL_ID) {
+                const logChannel = await message.guild.channels.fetch(LOG_CHANNEL_ID).catch(() => null);
+                if (logChannel) {
+                    await logChannel.send({
+                        embeds: [logEmbed],
+                        files: [transcriptFile]
+                    }).catch((err) => console.error('Lỗi gửi vào kênh Log:', err));
                 }
             }
         } catch (err) {
