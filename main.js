@@ -428,8 +428,8 @@ client.on('interactionCreate', async (interaction) => {
                     '> 1 tháng: 60k\n' +
                     '> 3 tháng: 105k\n\n' +
                     '### <a:emoji_115:1582900734192656394> x14 Boost Server\n' +
-                    '> 1 tháng: 100k\n' +
-                    '> 3 tháng: 170k\n' +
+                    '> 1 tháng: 125k\n' +
+                    '> 3 tháng: 230k\n' +
                     '> 4 tháng: 250k'
                 );
             } else if (luaChon === 'gia_deco') {
