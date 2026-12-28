@@ -313,7 +313,7 @@ module.exports = {
 
         const ticketEmbed = new EmbedBuilder()
             .setColor('#57f287') //
-            .setTitle('⏳ ĐƠN HÀNG ĐANG ĐƯỢC XỬ LÝ')
+            .setTitle('<:boxhellokitty:1453443251838259332> ĐƠN HÀNG ĐANG ĐƯỢC XỬ LÝ')
             .setDescription(
                 `• **Khách hàng:** ${customerId ? `<@${customerId}>` : 'Khách hàng'}\n` +
                 `• **Sản phẩm / Đơn:** \`${tenDon}\`\n` +
