@@ -301,7 +301,7 @@ module.exports = {
         }
 
         const dmEmbed = new EmbedBuilder()
-            .setColor('#a8e6cf') //
+            .setColor('#57f287') //
             .setTitle('<a:timtim:1584761012652081202> Thông báo nhỏ đến khách iu!')
             .setDescription(
                 `> Sản phẩm khách iu vừa đặt là hàng pre-order. Vì vậy, khách iu vui lòng kiên nhẫn chờ sốp xử lý đơn hàng trong khoảng **24–48 giờ** nha!\n` +
@@ -312,7 +312,7 @@ module.exports = {
             .setTimestamp();
 
         const ticketEmbed = new EmbedBuilder()
-            .setColor('#a8e6cf') //
+            .setColor('#57f287') //
             .setTitle('⏳ ĐƠN HÀNG ĐANG ĐƯỢC XỬ LÝ')
             .setDescription(
                 `• **Khách hàng:** ${customerId ? `<@${customerId}>` : 'Khách hàng'}\n` +
