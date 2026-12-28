@@ -27,11 +27,11 @@ const PANEL_CONFIG = {
     anhBanner: 'https://cdn.discordapp.com/attachments/1535884106670276698/1587055437390545007/IMG_5337.png?ex=6b338c0e&is=6b323a8e&hm=c3bac4dd91eca78c60d1d3b8cfec55e1bb77867c4a7e16b901a2fb11f0ee8980&',
     footerText: 'Kiwi • ticket system',
     nutBuy: {
-        tenNut: 'buy',
+        tenNut: 'BUY',
         emoji: '<a:kw_buom:1514525740958224444>'
     },
     nutSupport: {
-        tenNut: 'support',
+        tenNut: 'SUPPORT',
         emoji: '<a:kw_buom:1514525740958224444>'
     }
 };
