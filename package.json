@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "canvas": "^3.2.5",
-    "discord.js": "^14.28.1"
+    "discord.js": "^14.28.1",
+    "expess": "^0.0.1-security"
   }
 }
