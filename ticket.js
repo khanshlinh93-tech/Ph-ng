@@ -27,11 +27,11 @@ const PANEL_CONFIG = {
         '♡     . **troll ticket = ban** 🤍',
     footerText: 'Kiwi • ticket system',
     nutBuy: {
-        tenNut: '<a:kw_buom:1514525740958224444> buy',
+        tenNut: 'buy',
         emoji: '<a:kw_buom:1514525740958224444>'
     },
     nutSupport: {
-        tenNut: '<a:kw_buom:1514525740958224444> support',
+        tenNut: 'support',
         emoji: '<a:kw_buom:1514525740958224444>'
     }
 };
