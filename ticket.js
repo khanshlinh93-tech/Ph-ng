@@ -25,7 +25,7 @@ const PANEL_CONFIG = {
         '───────────────────────\n\n' +
         '<a:kw_canh_bao:1505779536061796513> **LƯU Ý:** Vui lòng không mở ticket với mục đích troll, spam hoặc phá rối.\n' +
         'Những trường hợp cố tình vi phạm có thể bị xử lý bằng hình thức ban',
-    anhBanner: 'https://cdn.discordapp.com/attachments/1535884106670276698/1587111640451649576/e358743380f9a70175be36679a1f56f5-Photoroom.png?ex=6b33c066&is=6b326ee6&hm=4477d6f92945d50f8b4db759b95f986626c6fa94cb1263a14269626a677a62d6&',
+    anhBanner: 'https://cdn.discordapp.com/attachments/1582706647611211847/1587113395000315904/e358743380f9a70175be36679a1f56f5-Photoroom.png?ex=6b33c208&is=6b327088&hm=eb48e43c4a534cac681e6aed46773b1125339d4c4dcdb0dc17c184869e50e480&',
     footerText: 'Kiwi • ticket system',
     nutBuy: {
         tenNut: 'BUY',
