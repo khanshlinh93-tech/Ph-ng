@@ -159,8 +159,7 @@ module.exports = {
         }
     },
   // 3. ĐÓNG TICKET & GỬI TRANSCRIPT VỀ DM CHO MEMBER (!close hoặc +close) - CHỈ ADMIN
-       // 3. ĐÓNG TICKET & GỬI FULL TRANSCRIPT TRONG EMBED VỀ DM (!close hoặc +close)
-    closeCommand: async (message) => {
+       closeCommand: async (message) => {
         if (!message.member.permissions.has(PermissionsBitField.Flags.Administrator)) {
             return;
         }
@@ -176,10 +175,10 @@ module.exports = {
             return message.reply('❌ Lệnh này chỉ dùng được bên trong kênh ticket!');
         }
 
-        await message.channel.send('🔒 Đang lưu toàn bộ lịch sử trò chuyện và đóng ticket sau **5 giây**...');
+        await message.channel.send('🔒 Đang lưu lịch sử trò chuyện và đóng ticket sau **5 giây**...');
 
         try {
-            // 1. Lấy tất cả tin nhắn trong kênh (hỗ trợ lấy vượt mốc 100 tin nhắn nếu chat rất dài)
+            // 1. Lấy full 100% tin nhắn trong kênh
             let allMessages = [];
             let lastId;
             while (true) {
@@ -192,37 +191,29 @@ module.exports = {
             }
             allMessages.reverse();
 
-            // 2. Ghép thành danh sách từng dòng tin nhắn (kèm link ảnh nếu có)
-            const lines = [];
+            // 2. Tạo nội dung file .txt (lọc bỏ tin nhắn hệ thống của bot)
+            let logText = `=== LỊCH SỬ TICKET: #${message.channel.name} ===\n`;
+            logText += `Server: ${message.guild.name}\n`;
+            logText += `Đóng bởi: ${message.author.tag}\n`;
+            logText += `Thời gian đóng: ${new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}\n`;
+            logText += `==========================================\n\n`;
+
             for (const msg of allMessages) {
-                const time = new Date(msg.createdTimestamp).toLocaleTimeString('vi-VN', {
-                    timeZone: 'Asia/Ho_Chi_Minh',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
-                const content = msg.content ? msg.content : '[Embed / Hình ảnh]';
+                if (msg.author.bot) continue; // Bỏ qua tin nhắn của bot cho sạch log
+                const time = new Date(msg.createdTimestamp).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+                const content = msg.content ? msg.content : '[Hình ảnh / Tệp đính kèm]';
                 const attachments = msg.attachments.size > 0
-                    ? ` (${msg.attachments.map(a => a.url).join(', ')})`
+                    ? ` (Link đính kèm: ${msg.attachments.map(a => a.url).join(', ')})`
                     : '';
-                lines.push(`[${time}] ${msg.author.username}: ${content}${attachments}`);
+                logText += `[${time}] ${msg.author.tag}: ${content}${attachments}\n`;
             }
 
-            if (lines.length === 0) lines.push('Không có tin nhắn nào.');
+            const transcriptFile = {
+                attachment: Buffer.from(logText, 'utf-8'),
+                name: `transcript-${message.channel.name}.txt`
+            };
 
-            // 3. Chia thành các đoạn tối đa 3500 ký tự để giữ FULL 100% tin nhắn (không cắt bớt)
-            const chunks = [];
-            let currentChunk = '';
-            for (const line of lines) {
-                if ((currentChunk + line + '\n').length > 3500) {
-                    chunks.push(currentChunk);
-                    currentChunk = line + '\n';
-                } else {
-                    currentChunk += line + '\n';
-                }
-            }
-            if (currentChunk) chunks.push(currentChunk);
-
-            // 4. Tìm chủ nhân ticket
+            // 3. Tìm chủ nhân ticket
             let customerId = null;
             if (message.channel.topic && message.channel.topic.startsWith('TicketOwner:')) {
                 customerId = message.channel.topic.split(':')[1];
@@ -233,43 +224,31 @@ module.exports = {
                 if (userOverwrite) customerId = userOverwrite.id;
             }
 
-            // 5. Tạo danh sách Embed chứa toàn bộ nội dung chat
-            const embedsToSend = chunks.map((chunk, index) => {
-                const embed = new EmbedBuilder()
-                    .setColor(PANEL_CONFIG.mauVien)
-                    .setDescription(
-                        (index === 0
-                            ? `Ticket **#${message.channel.name}** của bạn tại **${message.guild.name}** đã được đóng.\n` +
-                              `Đây là transcript ticket của bạn nhé! <a:thank:1584466392906862664>\n\n` +
-                              `**Nội dung cuộc trò chuyện:**\n`
-                            : `**Nội dung cuộc trò chuyện (Tiếp theo - Phần ${index + 1}):**\n`) +
-                        `\`\`\`txt\n${chunk}\`\`\``
-                    );
-
-                if (index === 0) {
-                    embed.setTitle('📄 LỊCH SỬ TICKET ĐÃ ĐÓNG');
-                }
-                if (index === chunks.length - 1) {
-                    embed.setFooter({ text: PANEL_CONFIG.footerText }).setTimestamp();
-                }
-                return embed;
-            });
-
-            // 6. Gửi toàn bộ Embed về DM cho khách
+            // 4. Gửi Embed thông báo kèm File đính kèm
             if (customerId) {
                 const customer = await message.client.users.fetch(customerId).catch(() => null);
                 if (customer) {
-                    // Discord cho phép tối đa 10 Embed trong 1 lần gửi
-                    for (let i = 0; i < embedsToSend.length; i += 10) {
-                        await customer.send({ embeds: embedsToSend.slice(i, i + 10) }).catch(() => {});
-                    }
+                    const logEmbed = new EmbedBuilder()
+                        .setColor(PANEL_CONFIG.mauVien)
+                        .setTitle('📄 LỊCH SỬ TICKET ĐÃ ĐÓNG')
+                        .setDescription(
+                            `Ticket **#${message.channel.name}** của bạn tại **${message.guild.name}** đã được đóng.\n` +
+                            `Đây là file transcript ticket của bạn nhé! <a:thank:1584466392906862664>`
+                        )
+                        .setFooter({ text: PANEL_CONFIG.footerText })
+                        .setTimestamp();
+
+                    await customer.send({
+                        embeds: [logEmbed],
+                        files: [transcriptFile]
+                    }).catch(() => {});
                 }
             }
         } catch (err) {
             console.error('Lỗi khi tạo/gửi transcript:', err);
         }
 
-        // 7. Xóa kênh sau 5 giây
+        // 5. Xóa kênh sau 5 giây
         setTimeout(() => {
             message.channel.delete().catch(() => {});
         }, 5000);
