@@ -159,7 +159,8 @@ module.exports = {
         }
     },
   // 3. ĐÓNG TICKET & GỬI TRANSCRIPT VỀ DM CHO MEMBER (!close hoặc +close) - CHỈ ADMIN
-       closeCommand: async (message) => {
+        // 3. ĐÓNG TICKET & GỬI FILE TRANSCRIPT VỀ DM + KÊNH LOG (!close hoặc +close)
+    closeCommand: async (message) => {
         if (!message.member.permissions.has(PermissionsBitField.Flags.Administrator)) {
             return;
         }
@@ -178,7 +179,6 @@ module.exports = {
         await message.channel.send('🔒 Đang lưu lịch sử trò chuyện và đóng ticket sau **5 giây**...');
 
         try {
-            // 1. Lấy full 100% tin nhắn trong kênh
             let allMessages = [];
             let lastId;
             while (true) {
@@ -191,7 +191,6 @@ module.exports = {
             }
             allMessages.reverse();
 
-            // 2. Tạo nội dung file .txt (lọc bỏ tin nhắn hệ thống của bot)
             let logText = `=== LỊCH SỬ TICKET: #${message.channel.name} ===\n`;
             logText += `Server: ${message.guild.name}\n`;
             logText += `Đóng bởi: ${message.author.tag}\n`;
@@ -199,7 +198,7 @@ module.exports = {
             logText += `==========================================\n\n`;
 
             for (const msg of allMessages) {
-                if (msg.author.bot) continue; // Bỏ qua tin nhắn của bot cho sạch log
+                if (msg.author.bot) continue;
                 const time = new Date(msg.createdTimestamp).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
                 const content = msg.content ? msg.content : '[Hình ảnh / Tệp đính kèm]';
                 const attachments = msg.attachments.size > 0
@@ -213,7 +212,6 @@ module.exports = {
                 name: `transcript-${message.channel.name}.txt`
             };
 
-             // 3. Tìm chủ nhân ticket
             let customerId = null;
             if (message.channel.topic && message.channel.topic.startsWith('TicketOwner:')) {
                 customerId = message.channel.topic.split(':')[1];
@@ -224,7 +222,6 @@ module.exports = {
                 if (userOverwrite) customerId = userOverwrite.id;
             }
 
-            // Tạo Embed dùng chung cho cả Member và Kênh Log
             const logEmbed = new EmbedBuilder()
                 .setColor(PANEL_CONFIG.mauVien)
                 .setTitle('📄 LỊCH SỬ TICKET ĐÃ ĐÓNG')
@@ -237,7 +234,6 @@ module.exports = {
                 .setFooter({ text: PANEL_CONFIG.footerText })
                 .setTimestamp();
 
-            // 4A. Gửi về DM cho Member
             if (customerId) {
                 const customer = await message.client.users.fetch(customerId).catch(() => null);
                 if (customer) {
@@ -248,7 +244,6 @@ module.exports = {
                 }
             }
 
-            // 4B. Gửi vào kênh Log Ticket của Server (NẰM NGAY DƯỚI ĐOẠN GỬI CHO MEMBER)
             if (LOG_CHANNEL_ID) {
                 const logChannel = await message.guild.channels.fetch(LOG_CHANNEL_ID).catch(() => null);
                 if (logChannel) {
@@ -262,13 +257,12 @@ module.exports = {
             console.error('Lỗi khi tạo/gửi transcript:', err);
         }
 
-        // 5. Xóa kênh sau 5 giây
         setTimeout(() => {
             message.channel.delete().catch(() => {});
         }, 5000);
-    }
-};
- // 4. LỆNH XÁC NHẬN ĐƠN HÀNG (+od <tên đơn>)
+    },
+
+    // 4. LỆNH XÁC NHẬN ĐƠN HÀNG (+od <tên đơn>)
     orderCommand: async (message) => {
         const isStaff =
             message.member.roles.cache.has(STAFF_ROLE_ID) ||
@@ -292,12 +286,10 @@ module.exports = {
             return message.reply('⚠️ Vui lòng nhập tên đơn hàng! Ví dụ: `+od hihi`');
         }
 
-        // Nối thêm tên đơn vào cuối tên kênh hiện tại (vd: buy-fadedkiss -> buy-fadedkiss-hihi)
         const tenDonSach = tenDon.toLowerCase().replace(/\s+/g, '-');
         const tenKenhMoi = `${message.channel.name}-${tenDonSach}`;
         await message.channel.setName(tenKenhMoi).catch(() => {});
 
-        // Tìm chủ nhân ticket
         let customerId = null;
         if (message.channel.topic && message.channel.topic.startsWith('TicketOwner:')) {
             customerId = message.channel.topic.split(':')[1];
@@ -308,19 +300,17 @@ module.exports = {
             if (userOverwrite) customerId = userOverwrite.id;
         }
 
-        // Embed gửi về DM cho khách
         const dmEmbed = new EmbedBuilder()
             .setColor(PANEL_CONFIG.mauVien)
             .setTitle('<a:timtim:1584761012652081202> Thông báo nhỏ đến khách iu!')
             .setDescription(
                 `> Sản phẩm khách iu vừa đặt là hàng pre-order. Vì vậy, khách iu vui lòng kiên nhẫn chờ sốp xử lý đơn hàng trong khoảng **24–48 giờ** nha!\n` +
                 `> Sốp sẽ cố gắng hoàn tất và gửi sản phẩm đến khách iu trong thời gian sớm nhất có thể. <:kw_dorogrin:1531541893047910550>\n\n` +
-                `Cảm ơn khách iu đã tin tưởng, lựa chọn và ủng hộ **kiwi**! Chúc khách iu có một trải nghiệm mua sắm thật vui vẻ nhe! `
+                `Cảm ơn khách iu đã tin tưởng, lựa chọn và ủng hộ **kiwi**! Chúc khách iu có một trải nghiệm mua sắm thật vui vẻ! <a:timtim:1584761012652081202>`
             )
             .setFooter({ text: PANEL_CONFIG.footerText })
             .setTimestamp();
 
-        // Embed thông báo hiển thị trong kênh Ticket
         const ticketEmbed = new EmbedBuilder()
             .setColor(PANEL_CONFIG.mauVien)
             .setTitle('⏳ ĐƠN HÀNG ĐANG ĐƯỢC XỬ LÝ')
@@ -332,7 +322,6 @@ module.exports = {
             )
             .setTimestamp();
 
-        // Gửi DM về cho khách
         if (customerId) {
             const customer = await message.client.users.fetch(customerId).catch(() => null);
             if (customer) {
@@ -340,9 +329,9 @@ module.exports = {
             }
         }
 
-        // Gửi thông báo vào kênh Ticket
         await message.channel.send({
             content: customerId ? `<@${customerId}>` : null,
             embeds: [ticketEmbed]
         });
     }
+};
