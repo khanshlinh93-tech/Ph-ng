@@ -643,7 +643,17 @@ client.on('messageCreate', async (message) => {
 client.login(token);
 
 const http = require('http');
+const PORT = process.env.PORT || 3000;
+
 http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
   res.write('Bot is alive!');
   res.end();
-}).listen(process.env.PORT || 3000);
+}).listen(PORT, '0.0.0.0', () => {
+  console.log(`Web server dang chay tai cong ${PORT}`);
+});
+
+// Chống sập bot khi gặp lỗi bất ngờ
+process.on('unhandledRejection', (err) => {
+  console.error('Lỗi chưa được bắt:', err);
+});
