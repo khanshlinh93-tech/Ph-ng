@@ -3,7 +3,7 @@ let config = {};
 try { config = require('./config'); } catch (e) {}
 const token = process.env.TOKEN || config.token;
 const tatsuApiKey = process.env.TATSU_API_KEY || config.tatsuApiKey;
-
+const ticketSystem = require('./ticket.js');
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -68,7 +68,11 @@ try {
 
 client.on('messageCreate', async (message) => {
     if (message.author.bot) return;
-
+ if (message.content === '!setupticket') {
+        if (!message.member.permissions.has(PermissionsBitField.Flags.Administrator)) return;
+        await ticketSystem.sendPanel(message);
+        return;
+    }
     const isEmbed = message.content.toLowerCase().startsWith('!embed');
     const isDm = message.content.toLowerCase().startsWith('!dm');
     const isCongTien = message.content.toLowerCase().startsWith('!congtien');
@@ -371,6 +375,12 @@ if (targetUser.id !== interaction.user.id) {
           }
 });
 client.on('interactionCreate', async (interaction) => {
+     if (interaction.isButton()) {
+        if (['ticket_buy', 'ticket_support', 'dong_ticket'].includes(interaction.customId)) {
+            await ticketSystem.handleButton(interaction);
+            return;
+        }
+    }
     if (!interaction.isStringSelectMenu()) return;
 
     if (interaction.customId === 'menu_bang_gia_kiwii') {
