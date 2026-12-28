@@ -157,17 +157,18 @@ module.exports = {
                 
         }
     },
-
-    // 3. ĐÓNG TICKET BẰNG LỆNH GÕ (!close) - CHỈ ADMIN
+  // 3. ĐÓNG TICKET BẰNG LỆNH GÕ (!close hoặc +close) - CHỈ ADMIN
     closeCommand: async (message) => {
-        // Chỉ người có quyền Administrator mới dùng được lệnh này
         if (!message.member.permissions.has(PermissionsBitField.Flags.Administrator)) {
-            return; 
+            return;
         }
 
         const isTicketChannel =
             message.channel.parentId === CATEGORY_BUY_ID ||
-            message.channel.parentId === CATEGORY_SUPPORT_ID;
+            message.channel.parentId === CATEGORY_SUPPORT_ID ||
+            message.channel.name.startsWith('buy-') ||
+            message.channel.name.startsWith('support-') ||
+            message.channel.name.startsWith('od-');
 
         if (!isTicketChannel) {
             return message.reply('❌ Lệnh này chỉ dùng được bên trong kênh ticket!');
@@ -178,4 +179,4 @@ module.exports = {
             message.channel.delete().catch(() => {});
         }, 5000);
     }
-};
+    };
