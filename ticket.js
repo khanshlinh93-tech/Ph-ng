@@ -18,14 +18,14 @@ const PANEL_CONFIG = {
     mauVien: '#ffb6c1', // Mã màu viền bên trái (hồng pastel)
     tieuDe: '✦ Kiwii\'s tickets 𐙚',
     noiDung: 
-        '︶︶︶︶︶︶︶︶୨୧︶︶︶︶︶︶︶︶\n' +
-        '╭・ only open a ticket to.... ︵ ★\n' +
-        '＊   \' **buy** products / services ⪩.⪨.\n' +
-        '(ᐢ..ᐢ)   ♪   ⌗ **support** & questions\n' +
-        '⋮     .    ○ link with us\n' +
-        '───────────────────────\n' +
-        '♡     . **troll ticket = ban** 🤍',
-    anhBanner: '', // Dán link ảnh banner vào đây nếu muốn chèn ảnh dưới cùng (để trống '' nếu không dùng)
+             '︶︶︶︶︶︶︶︶୨୧︶︶︶︶︶︶︶︶\n' +
+        '╭・ Vui lòng mở ticket đúng mục/mục đích.\n\n' +
+        '**Buy:** mua sản phẩm.\n' +
+        ' **Sup:** hỗ trợ và giải đáp thắc mắc.\n' +
+        '───────────────────────\n\n' +
+        '<a:kw_canh_bao:1505779536061796513> **LƯU Ý:** Vui lòng không mở ticket với mục đích troll, spam hoặc phá rối.\n' +
+        'Những trường hợp cố tình vi phạm có thể bị xử lý bằng hình thức ban',
+    anhBanner: 'https://cdn.discordapp.com/attachments/1535884106670276698/1587055437390545007/IMG_5337.png?ex=6b338c0e&is=6b323a8e&hm=c3bac4dd91eca78c60d1d3b8cfec55e1bb77867c4a7e16b901a2fb11f0ee8980&',
     footerText: 'Kiwi • ticket system',
     nutBuy: {
         tenNut: 'buy',
