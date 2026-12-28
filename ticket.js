@@ -178,58 +178,60 @@ module.exports = {
         await message.channel.send('🔒 Đang lưu lịch sử trò chuyện và đóng ticket sau **5 giây**...');
 
         try {
-            // 1. Lấy tối đa 100 tin nhắn gần nhất trong kênh ticket và sắp xếp từ cũ -> mới
+             // 1. Lấy tối đa 100 tin nhắn gần nhất trong kênh ticket
             const fetchedMessages = await message.channel.messages.fetch({ limit: 100 });
             const sortedMessages = Array.from(fetchedMessages.values()).reverse();
 
-            // 2. Tạo nội dung file log (.txt)
-            let logText = `=== LỊCH SỬ TICKET: #${message.channel.name} ===\n`;
-            logText += `Server: ${message.guild.name}\n`;
-            logText += `Đóng bởi: ${message.author.tag}\n`;
-            logText += `Thời gian đóng: ${new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}\n`;
-            logText += `==========================================\n\n`;
-
+            let noiDungChat = '';
             for (const msg of sortedMessages) {
-                const time = new Date(msg.createdTimestamp).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
-                const content = msg.content ? msg.content : '[Tin nhắn Embed / Hình ảnh]';
-                const attachments = msg.attachments.size > 0
-                    ? ` (Đính kèm: ${msg.attachments.map(a => a.url).join(', ')})`
-                    : '';
-                logText += `[${time}] ${msg.author.tag}: ${content}${attachments}\n`;
+                const time = new Date(msg.createdTimestamp).toLocaleTimeString('vi-VN', {
+                    timeZone: 'Asia/Ho_Chi_Minh',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                const content = msg.content ? msg.content : '[Embed / Hình ảnh]';
+                noiDungChat += `[${time}] ${msg.author.username}: ${content}\n`;
             }
 
-            // Đóng gói thành file đính kèm trong bộ nhớ (không cần lưu rác ra ổ cứng)
-            const transcriptFile = {
-                attachment: Buffer.from(logText, 'utf-8'),
-                name: `transcript-${message.channel.name}.txt`
-            };
+            if (!noiDungChat) noiDungChat = 'Không có tin nhắn nào.';
 
-            // 3. Tìm chủ nhân ticket từ topic kênh (TicketOwner:ID)
+            // Cắt bớt nếu cuộc trò chuyện quá dài (Discord giới hạn tối đa 4096 ký tự trong 1 Embed)
+            if (noiDungChat.length > 3500) {
+                noiDungChat = '...(Đã lược bớt tin nhắn cũ)...\n' + noiDungChat.slice(-3500);
+            }
+
+            // 2. Tìm chủ nhân ticket
             let customerId = null;
             if (message.channel.topic && message.channel.topic.startsWith('TicketOwner:')) {
                 customerId = message.channel.topic.split(':')[1];
+            } else {
+                const userOverwrite = message.channel.permissionOverwrites.cache.find(
+                    ow => ow.type === 1 && ow.id !== message.client.user.id
+                );
+                if (userOverwrite) customerId = userOverwrite.id;
             }
 
-            // 4. Gửi file transcript kèm Embed thông báo về DM cho khách
+            // 3. Tạo Embed chứa trọn vẹn nội dung chat bên trong
+            const logEmbed = new EmbedBuilder()
+                .setColor(PANEL_CONFIG.mauVien)
+                .setTitle('📄 LỊCH SỬ TICKET ĐÃ ĐÓNG')
+                .setDescription(
+                    `Ticket **#${message.channel.name}** của bạn tại **${message.guild.name}** đã được đóng.\n` +
+                    `Đây là transcript ticket của bạn nhé! <a:thank:1584466392906862664>\n\n` +
+                    `**Nội dung cuộc trò chuyện:**\n` +
+                    `\`\`\`txt\n${noiDungChat}\`\`\``
+                )
+                .setFooter({ text: PANEL_CONFIG.footerText })
+                .setTimestamp();
+
+            // 4. Gửi duy nhất 1 Embed này về DM cho khách (không gửi file rời nữa)
             if (customerId) {
                 const customer = await message.client.users.fetch(customerId).catch(() => null);
                 if (customer) {
-                    const logEmbed = new EmbedBuilder()
-                        .setColor(PANEL_CONFIG.mauVien)
-                        .setTitle('📄 LỊCH SỬ TICKET ĐÃ ĐÓNG')
-                        .setDescription(
-                            `Ticket **#${message.channel.name}** của bạn tại **${message.guild.name}** đã được đóng.\n` +
-                            `Đây là transcript ticket của bạn nhé! <a:thank:1584466392906862664> `
-                        )
-                        .setFooter({ text: PANEL_CONFIG.footerText })
-                        .setTimestamp();
-
-                    await customer.send({
-                        embeds: [logEmbed],
-                        files: [transcriptFile]
-                    }).catch(() => {}); // Bỏ qua nếu khách khóa nhận DM từ người lạ
+                    await customer.send({ embeds: [logEmbed] }).catch(() => {});
                 }
             }
+         
         } catch (err) {
             console.error('Lỗi khi tạo/gửi transcript:', err);
         }
