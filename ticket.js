@@ -16,7 +16,7 @@ const LOG_CHANNEL_ID = '1498503086371508305'; // ID kênh lưu lịch sử ticke
 
 // ================= 2. TỰ CHỈNH SỬA NỘI DUNG BẢNG TICKET =================
 const PANEL_CONFIG = {
-    mauVien: '#ffb6c1', // Mã màu viền bên trái (hồng pastel)
+    mauVien: '#FFFFFF', // Mã màu viền bên trái (hồng pastel)
     tieuDe: '✦ Kiwii\'s tickets 𐙚',
     noiDung: 
         '╭・ Vui lòng mở ticket đúng mục/mục đích.\n' +
@@ -25,7 +25,7 @@ const PANEL_CONFIG = {
         '───────────────────────\n\n' +
         '<a:kw_canh_bao:1505779536061796513> **LƯU Ý:** Vui lòng không mở ticket với mục đích troll, spam hoặc phá rối.\n' +
         'Những trường hợp cố tình vi phạm có thể bị xử lý bằng hình thức ban',
-    anhBanner: 'https://cdn.discordapp.com/attachments/1535884106670276698/1587055437390545007/IMG_5337.png?ex=6b338c0e&is=6b323a8e&hm=c3bac4dd91eca78c60d1d3b8cfec55e1bb77867c4a7e16b901a2fb11f0ee8980&',
+    anhBanner: 'https://cdn.discordapp.com/attachments/1535884106670276698/1587111640451649576/e358743380f9a70175be36679a1f56f5-Photoroom.png?ex=6b33c066&is=6b326ee6&hm=4477d6f92945d50f8b4db759b95f986626c6fa94cb1263a14269626a677a62d6&',
     footerText: 'Kiwi • ticket system',
     nutBuy: {
         tenNut: 'BUY',
