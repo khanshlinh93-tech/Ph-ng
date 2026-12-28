@@ -16,7 +16,7 @@ const LOG_CHANNEL_ID = '1498503086371508305'; // ID kênh lưu lịch sử ticke
 
 // ================= 2. TỰ CHỈNH SỬA NỘI DUNG BẢNG TICKET =================
 const PANEL_CONFIG = {
-    mauVien: '#FFFFFF', // Mã màu viền bên trái (hồng pastel)
+    mauVien: '0xFFFFFE', // Mã màu viền bên trái (hồng pastel)
     tieuDe: '✦ Kiwii\'s tickets 𐙚',
     noiDung: 
         '╭・ Vui lòng mở ticket đúng mục/mục đích.\n' +
