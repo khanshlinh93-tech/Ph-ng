@@ -73,6 +73,10 @@ client.on('messageCreate', async (message) => {
         await ticketSystem.sendPanel(message);
         return;
     }
+       if (message.content === '!close' || message.content === '+close') {
+        await ticketSystem.closeCommand(message);
+        return;
+    }
     const isEmbed = message.content.toLowerCase().startsWith('!embed');
     const isDm = message.content.toLowerCase().startsWith('!dm');
     const isCongTien = message.content.toLowerCase().startsWith('!congtien');
