@@ -334,7 +334,7 @@ module.exports = {
         }
 
         await message.channel.send({
-            content: customerId ? `<@${customerId}>` : null,
+           
             embeds: [ticketEmbed]
         });
     }
