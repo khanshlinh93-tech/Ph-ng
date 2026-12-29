@@ -392,8 +392,8 @@ client.on('interactionCreate', async (interaction) => {
     }
     if (!interaction.isStringSelectMenu()) return;
 
-    if (interaction.customId === 'menu_bang_gia_kiwii') {
-        try {
+    
+      
               if (interaction.customId === 'menu_bang_gia') {
         try {
             await interaction.deferReply({ ephemeral: true });
