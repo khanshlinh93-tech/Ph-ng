@@ -399,8 +399,6 @@ client.on('interactionCreate', async (interaction) => {
             await interaction.deferReply({ ephemeral: true });
             const luaChon = interaction.values[0];
             const priceEmbed = new EmbedBuilder()
-
-            const luaChon = interaction.values[0];
             const priceEmbed = new EmbedBuilder().setColor(0xB8D8F8);
 
             if (luaChon === 'gia_nitro') {
