@@ -394,6 +394,12 @@ client.on('interactionCreate', async (interaction) => {
 
     if (interaction.customId === 'menu_bang_gia_kiwii') {
         try {
+              if (interaction.customId === 'menu_bang_gia') {
+        try {
+            await interaction.deferReply({ ephemeral: true });
+            const luaChon = interaction.values[0];
+            const priceEmbed = new EmbedBuilder()
+
             const luaChon = interaction.values[0];
             const priceEmbed = new EmbedBuilder().setColor(0xB8D8F8);
 
@@ -508,10 +514,13 @@ client.on('interactionCreate', async (interaction) => {
                 priceEmbed.setDescription(`Chưa có giá cho mục: **${luaChon}**`);
             }
 
-            await interaction.reply({
-                embeds: [priceEmbed],
-                ephemeral: true
+                        await interaction.editReply({
+                embeds: [priceEmbed]
             });
+
+                
+              
+          
         } catch (error) {
             console.error(error);
         }
