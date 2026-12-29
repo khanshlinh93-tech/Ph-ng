@@ -394,7 +394,7 @@ client.on('interactionCreate', async (interaction) => {
 
     
       
-              if (interaction.customId === 'menu_bang_gia') {
+             if (interaction.customId === 'menu_bang_gia_kiwii') {
         try {
             await interaction.deferReply({ ephemeral: true });
             const luaChon = interaction.values[0];
