@@ -289,6 +289,7 @@ const response = await fetch(apiUrl, {
         const hangMenu = new ActionRowBuilder().addComponents(menuSanPham);
 
         const khungBangGia = new ContainerBuilder()
+        .setAccentColor(FFFFFE)
             .addTextDisplayComponents(phanNoiDung)
             .addMediaGalleryComponents(khungAnh)
             .addActionRowComponents(hangMenu);
