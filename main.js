@@ -647,7 +647,11 @@ client.on('messageCreate', async (message) => {
 
   }); // <--- Đây là dòng 561 cũ của bạn
 
-client.login(token);
+console.log('Dang goi login voi token:', token ? 'Co token' : 'KHONG CO TOKEN');
+client.login(token)
+  .then(() => console.log('Login Discord thanh cong!'))
+  .catch((err) => console.error('LOI LOGIN DISCORD:', err));
+
 
 const http = require('http');
 const PORT = process.env.PORT || 3000;
