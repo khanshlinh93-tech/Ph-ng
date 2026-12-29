@@ -248,42 +248,42 @@ const response = await fetch(apiUrl, {
                     .setLabel('Nitro Boost')
                     .setDescription('Xem bảng giá Nitro')
                     .setValue('gia_nitro')
-                    .setEmoji('<:emoji_95:1582769483653849088>'),
+                    .setEmoji('<:ech1:1587288468982071478>'),
                 new StringSelectMenuOptionBuilder()
                 .setLabel('Nitro Boost (gia hạn)')
                 .setDescription('Nitro gia hạn không cần nuôi mail')
                 .setValue('gia_nitro_khong_nuoi')
-                .setEmoji('<:emoji_117:1584203503348228147>'),
+                .setEmoji('<:ech2:1587289869862969365>'),
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Server Boost')
                     .setDescription('Xem bảng giá gói Boost Server')
                     .setValue('gia_boost')
-                    .setEmoji('<:emoji_98:1582769704035033269>'),
+                    .setEmoji('<:ech3:1587289945360564255>'),
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Decor Login')
                     .setDescription('Xem bảng giá trang trí hồ sơ')
                     .setValue('gia_deco')
-                    .setEmoji('<:emoji_99:1582769766681018490>'),          
+                    .setEmoji('<:ech4:1587289980982788156>'),          
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Decor Gift')
                     .setDescription('Xem bảng giá trang trí hồ sơ')
                     .setValue('gia_decogift')
-                    .setEmoji('<:emoji_110:1582770446275710996>'),
+                    .setEmoji('<:ech5:1587290015757500570>'),
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Netflix Premium')
                     .setDescription('Xem bảng giá netflix ')
                     .setValue('gia_netflix')
-                    .setEmoji('<:emoji_109:1582770375769587824>'),
+                    .setEmoji('<:ech6:1587290055142154344>'),
                 new StringSelectMenuOptionBuilder()
                 .setLabel('YouTube Premium')
                 .setDescription('Xem bảng giá yiutub')
                 .setValue('gia_youtube')
-                .setEmoji('<:emoji_118:1584203589042184253>'),
+                .setEmoji('<:ech7:1587290100105093231>'),
                   new StringSelectMenuOptionBuilder()
                 .setLabel('Sản Phẩm Khác')
                 .setDescription('Xem bảng giá các mặt hàng khác')
                 .setValue('gia_khac')
-                .setEmoji('<:emoji_110:1582770446275710996>')
+                .setEmoji('<:ech8:1587290166660177971>')
             );
 
         const hangMenu = new ActionRowBuilder().addComponents(menuSanPham);
