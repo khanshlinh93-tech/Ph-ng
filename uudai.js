@@ -8,7 +8,7 @@ module.exports = (client) => {
         try {
             // Thay ID_KENH_TICKET bên dưới bằng ID thật của kênh mở ticket
             const idKenhTicket = '1510517481087963158'; 
-            const linkKenhTicket = `https://discord.com/channels/1483387861167509556/1583338022395711630/${idKenhTicket}`;
+            const linkKenhTicket = `https://discord.com/channels/1483387861167509556/1510517481087963158/${idKenhTicket}`;
 
             const noiDungTinNhan = 
 `# <a:emoji_139:1587136779847209134> ƯU ĐÃI CHÀO MỪNG THÀNH VIÊN MỚI 
