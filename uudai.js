@@ -1,12 +1,42 @@
 const { Events, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const fs = require('fs');
+const path = require('path');
+
+// Tạo đường dẫn tới file lưu danh sách người đã nhận ưu đãi
+const fileDuLieu = path.join(__dirname, 'danhsach_uudai.json');
+
+// Hàm đọc danh sách ID đã nhận
+function layDanhSachDaNhan() {
+    if (!fs.existsSync(fileDuLieu)) {
+        fs.writeFileSync(fileDuLieu, JSON.stringify([]));
+        return [];
+    }
+    const data = fs.readFileSync(fileDuLieu, 'utf8');
+    return JSON.parse(data);
+}
+
+// Hàm lưu thêm ID mới vào danh sách
+function luuNguoiDaNhan(userId) {
+    const danhSach = layDanhSachDaNhan();
+    if (!danhSach.includes(userId)) {
+        danhSach.push(userId);
+        fs.writeFileSync(fileDuLieu, JSON.stringify(danhSach, null, 2));
+    }
+}
 
 module.exports = (client) => {
     client.on(Events.GuildMemberAdd, async (member) => {
-        // Bỏ qua nếu thành viên mới là bot
         if (member.user.bot) return;
 
+        // 1. Kiểm tra xem người này đã từng nhận ưu đãi chưa
+        const danhSachDaNhan = layDanhSachDaNhan();
+        if (danhSachDaNhan.includes(member.id)) {
+            console.log(`${member.user.tag} đã từng nhận ưu đãi trước đó -> Bỏ qua.`);
+            return; // Dừng lại, không gửi nữa
+        }
+
         try {
-            // Thay ID_KENH_TICKET bên dưới bằng ID thật của kênh mở ticket
+            // Thay ID_KENH_TICKET bằng ID kênh ticket của bạn
             const idKenhTicket = '1510517481087963158'; 
             const linkKenhTicket = `https://discord.com/channels/1483387861167509556/1510517481087963158/${idKenhTicket}`;
 
@@ -32,21 +62,24 @@ Cảm ơn bạn đã ghé thăm! Chúc bạn có trải nghiệm thật vui vẻ
                 .setColor(0xFFFFFE)
                 .setDescription(noiDungTinNhan);
 
-            // Tạo nút bấm dẫn tới kênh ticket
             const nutTicket = new ButtonBuilder()
-                .setLabel('Mở Ticket Nhận Ưu Đãi Ngay')
-                .setEmoji('<a:emoji_138:1587136762906415335>') // Bạn cũng có thể đổi thành ID emoji của server, vd: '1587137382560309383'
+                .setLabel('Mở Ticket Để Nhận Ưu Đãi')
+                .setEmoji('<a:emoji_138:1587136762906415335>')
                 .setStyle(ButtonStyle.Link)
                 .setURL(linkKenhTicket);
 
             const hangNut = new ActionRowBuilder().addComponents(nutTicket);
 
+            // 2. Gửi tin nhắn DM
             await member.send({ 
                 embeds: [embedUuDai], 
                 components: [hangNut] 
             });
 
-            console.log(`Đã gửi DM ưu đãi cho ${member.user.tag}`);
+            // 3. Ghi nhận ID người dùng vào file để lần sau không gửi lại
+            luuNguoiDaNhan(member.id);
+            console.log(`Đã gửi DM ưu đãi lần đầu và lưu ID của ${member.user.tag}`);
+
         } catch (error) {
             console.log(`Không thể gửi DM cho ${member.user.tag} (Có thể họ đã khóa DM).`);
         }
