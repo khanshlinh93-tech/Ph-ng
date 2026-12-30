@@ -29,7 +29,7 @@ module.exports = (client) => {
 Cảm ơn bạn đã ghé thăm! Chúc bạn có trải nghiệm thật vui vẻ cùng shop! <a:thank:1584466392906862664>`;
 
             const embedUuDai = new EmbedBuilder()
-                .setColor(0x1E1F22)
+                .setColor(0xFFFFFE)
                 .setDescription(noiDungTinNhan);
 
             // Tạo nút bấm dẫn tới kênh ticket
