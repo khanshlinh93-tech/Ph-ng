@@ -34,8 +34,8 @@ Cảm ơn bạn đã ghé thăm! Chúc bạn có trải nghiệm thật vui vẻ
 
             // Tạo nút bấm dẫn tới kênh ticket
             const nutTicket = new ButtonBuilder()
-                .setLabel('Mở Ticket Nhận Ưu Đãi')
-                .setEmoji('🎫') // Bạn cũng có thể đổi thành ID emoji của server, vd: '1587137382560309383'
+                .setLabel('Mở Ticket Nhận Ưu Đãi Ngay')
+                .setEmoji('<a:emoji_138:1587136762906415335>') // Bạn cũng có thể đổi thành ID emoji của server, vd: '1587137382560309383'
                 .setStyle(ButtonStyle.Link)
                 .setURL(linkKenhTicket);
 
