@@ -12,7 +12,7 @@ const client = new Client({
     GatewayIntentBits.GuildMembers,
   ],
 });
-
+require('./uudai.js')(client);
 client.once(Events.ClientReady, async (readyClient) => {
   console.log(`Ready! Logged in as ${readyClient.user.tag}`);
 
