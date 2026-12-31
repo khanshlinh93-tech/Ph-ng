@@ -55,6 +55,7 @@ module.exports = (client) => {
 ### <a:lovu:1587137382560309383> Ưu đãi dịch vụ khác:
 * deco login chỉ từ 21k
 * gip từ 30k/1
+Nếu chưa biết cách mua, bạn có thể tham khảo ở https://discord.com/channels/1483387861167509556/1588078599087591424 nhé 
 
 Cảm ơn bạn đã ghé thăm! Chúc bạn có trải nghiệm thật vui vẻ cùng shop! <a:thank:1584466392906862664>`;
 
