@@ -56,7 +56,7 @@ client.on(Events.MessageCreate, async (message) => {
   try {
     await customer.send(dmText);
     await message.delete().catch(() => null);
-    await message.channel.send(`Đã gửi thông báo hoàn đơn qua DM cho <@${customer.id}>.`);
+    await message.channel.send(`<a:kw_xoayxoay:1527476159829250098> Đơn hàng đã được xử lý hoàn tất và chuyển sang trạng thái hoàn thành. Thông báo xác nhận đã được gửi đến @${customer.id} qua tin nhắn riêng rùi nhe.`);
   } catch (err) {
     if (err.code === 50007) {
       await message.channel.send(`Không gửi DM được cho <@${customer.id}> vì khách đang tắt nhận DM từ người lạ.`);
