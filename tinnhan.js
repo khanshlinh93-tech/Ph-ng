@@ -1,5 +1,5 @@
 const { Events, PermissionsBitField } = require('discord.js');
-
+module.exports = (client) => {
 // === SỬA 3 DÒNG NÀY ===
 const LEGIT_CHANNEL_ID = '1583338022395711630';
 const EMOJI_DAU = '<a:kw_xoayxoay:1527476159829250098>'; 
@@ -64,4 +64,5 @@ client.on(Events.MessageCreate, async (message) => {
       await message.channel.send(`Lỗi gửi DM: \`${err.message}\``);
     }
   }
-});
+    });
+};

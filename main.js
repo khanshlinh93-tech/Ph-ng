@@ -13,8 +13,8 @@ const client = new Client({
   ],
 });
 require('./uudai.js')(client);
+require('./tinnhan.js')(client);
 client.once(Events.ClientReady, async (readyClient) => {
-  console.log(`Ready! Logged in as ${readyClient.user.tag}`);
 
   const commands = [
        new SlashCommandBuilder()
