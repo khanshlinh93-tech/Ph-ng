@@ -129,24 +129,36 @@ if (isCongTien) {
             targetUser.id,
             'points'
         ].join('/');
-const response = await fetch(apiUrl, {
-                method: 'PATCH',
-                headers: {
-                    'Authorization': tatsuApiKey,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    action: 0,
-                    amount: Math.abs(amount)
-                })
-            });
+  let soTienConLai = Math.abs(amount);
+            let data;
 
-            if (!response.ok) {
-                const errData = await response.json();
-                throw new Error(errData.message || `Lỗi HTTP ${response.status}`);
+            while (soTienConLai > 0) {
+                const soTienGui = Math.min(soTienConLai, 100000);
+
+                const response = await fetch(apiUrl, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': tatsuApiKey,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 0,
+                        amount: soTienGui
+                    })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    throw new Error(errData.message || `Lỗi HTTP ${response.status}`);
+                }
+
+                data = await response.json();
+                soTienConLai -= soTienGui;
+
+                if (soTienConLai > 0) {
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                }
             }
-
-            const data = await response.json();
   const soTienCong = Math.abs(amount);
             const tongTienMoi = data.points || 0;
 
