@@ -576,8 +576,8 @@ client.on('messageCreate', async (message) => {
 
     try {
       // 2. Gọi API Tatsu lấy tổng tiền đã chi của khách
-      const response = await fetch(
-        `https://tatsu.gg{message.guild.id}/members/${message.author.id}/points`,
+       const response = await fetch(
+        'https://api.' + 'tatsu.gg/v1/guilds/' + message.guild.id + '/members/' + message.author.id + '/points',
         {
           method: 'GET',
           headers: {
