@@ -552,6 +552,7 @@ const STAFF_ROLE_ID = '1498243797631500328';
 
 // 5 mốc role đã xếp từ cao xuống thấp (5m -> 50k)
 const VIP_ROLES = [
+{ minPoints: 1,       roleId: '1586233822184476814' },
   { minPoints: 5000000, roleId: '1587327058210586674' },
   { minPoints: 1000000, roleId: '1587326769948790966' },
   { minPoints: 500000,  roleId: '1587326143768567849' },
