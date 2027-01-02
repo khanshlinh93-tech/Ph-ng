@@ -550,6 +550,14 @@ const WATCH_CHANNEL_ID = '1583338022395711630';
 const TICKET_CATEGORY_ID = '1584546232842457229'; 
 const STAFF_ROLE_ID = '1498243797631500328';
 
+// 5 mốc role đã xếp từ cao xuống thấp (5m -> 50k)
+const VIP_ROLES = [
+  { minPoints: 5000000, roleId: '1587327058210586674' },
+  { minPoints: 1000000, roleId: '1587326769948790966' },
+  { minPoints: 500000,  roleId: '1587326143768567849' },
+  { minPoints: 200000,  roleId: '1587325797742678153' },
+  { minPoints: 50000,   roleId: '1587324702681211054' },
+];
 
 client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
@@ -561,12 +569,45 @@ client.on('messageCreate', async (message) => {
       (ch) =>
         ch.parentId === TICKET_CATEGORY_ID &&
         ch.isTextBased() &&
-        ch.permissionOverwrites.cache.has(message.author.id) // Kênh được cấp quyền riêng cho member này
+        ch.permissionOverwrites.cache.has(message.author.id)
     );
 
     if (!ticketChannel) return; // Nếu member chưa mở ticket nào thì bỏ qua
 
-    // 2. Gửi thông báo vào đúng kênh ticket của member đó
+    try {
+      // 2. Gọi API Tatsu lấy tổng tiền đã chi của khách
+      const response = await fetch(
+        `https://tatsu.gg{message.guild.id}/members/${message.author.id}/points`,
+        {
+          method: 'GET',
+          headers: {
+            // Đổi tên biến bên dưới cho khớp với file config.js của bạn
+            Authorization: config.tatsuApiKey, 
+          },
+        }
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+        const soTienDaChi = data.points || 0;
+
+        // 3. Đối chiếu với 5 mốc (5m -> 50k) để tìm mốc cao nhất khách đạt được
+        const mocDatDuoc = VIP_ROLES.find((tier) => soTienDaChi >= tier.minPoints);
+
+        if (mocDatDuoc) {
+          const member = await message.guild.members.fetch(message.author.id);
+
+          // Add role trong âm thầm nếu khách chưa có
+          if (!member.roles.cache.has(mocDatDuoc.roleId)) {
+            await member.roles.add(mocDatDuoc.roleId);
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Lỗi khi check điểm Tatsu hoặc add role:', error);
+    }
+
+    // 4. Chỉ gửi thông báo legit bình thường như cũ
     await ticketChannel.send({
       content: `Ticket đã legit thành công. <@&${STAFF_ROLE_ID}> lo mà check rồi đóng ticket đi nhe <a:emoji_131:1584760589350076459>`,
       allowedMentions: { roles: [STAFF_ROLE_ID] },
